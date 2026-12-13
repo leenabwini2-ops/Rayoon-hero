@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>أبطال ريّون | مغامرة الـ 30 يوم 🚀⛏️🏆</title>
+
+    <!-- إعدادات تطبيق الويب التقدمي (PWA) للآيباد والآيفون -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أبطال ريّون">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0b1120">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="manifest-link" rel="manifest" href="">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #131c31 0%, #070b14 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* تأثيرات الإضاءة النيون */
+        .neon-cyan { box-shadow: 0 0 24px rgba(6, 182, 212, 0.35), inset 0 0 14px rgba(6, 182, 212, 0.15); }
+        .neon-emerald { box-shadow: 0 0 24px rgba(16, 185, 129, 0.35), inset 0 0 14px rgba(16, 185, 129, 0.15); }
+        .neon-amber { box-shadow: 0 0 28px rgba(245, 158, 11, 0.42), inset 0 0 16px rgba(245, 158, 11, 0.22); }
+
+        /* حركات شخصية ريّون ستيف */
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        .hero-float {
+            animation: heroFloat 2.8s ease-in-out infinite;
+        }
+
+        @keyframes heroBounceFunny {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.24) rotate(-8deg); }
+            50% { transform: scale(0.92) rotate(8deg); }
+            75% { transform: scale(1.14) rotate(-4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .hero-bounce-funny {
+            animation: heroBounceFunny 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes heroStepJump {
+            0% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-34px) scale(1.3); }
+            70% { transform: translateY(5px) scale(0.92); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        .hero-step-jump {
+            animation: heroStepJump 0.75s ease-out;
+        }
+
+        /* كرة شحن الطاقة بالتنفس */
+        .breath-orb {
+            transition: transform 0.15s linear, box-shadow 0.3s ease;
+            background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 60%, #1e1b4b 100%);
+        }
+        .breath-orb.emerald-theme {
+            background: radial-gradient(circle at 30% 30%, #34d399, #059669 60%, #064e3b 100%);
+        }
+        .breath-orb.roblox-theme {
+            background: radial-gradient(circle at 30% 30%, #f472b6, #db2777 60%, #4c0519 100%);
+        }
+
+        /* الكلمات المضيئة للقراءة البطيئة */
+        .word-token {
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 14px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid rgba(71, 85, 105, 0.45);
+        }
+        .word-token.active {
+            background: linear-gradient(135deg, #06b6d4, #10b981);
+            color: #070b14;
+            font-weight: 900;
+            transform: scale(1.18) translateY(-5px);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.6);
+            border-color: #ffffff;
+        }
+        .word-token.spoken {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: rgba(16, 185, 129, 0.55);
+            color: #a7f3d0;
+        }
+
+        /* أزرار ثلاثية الأبعاد */
+        .game-btn {
+            transition: all 0.14s ease;
+            border-bottom-width: 5px;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        /* محطات مسار الـ 30 يوم */
+        .day-node {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .day-node-active {
+            box-shadow: 0 0 24px rgba(6, 182, 212, 0.8), 0 0 0 4px rgba(6, 182, 212, 0.35);
+        }
+
+        /* كانفاس الألعاب المصغرة */
+        #mini-game-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border-radius: 1rem;
+            touch-action: none;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-3 sm:p-5">
+
+    <canvas id="confetti-canvas"></canvas>
+    <!-- مدخل مخفي لرفع صورة وجه ريّون الحقيقية وحفظها في التطبيق -->
+    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+
+    <!-- الشريط العلوي الثابت -->
+    <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 sm:gap-3 bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-3 sm:px-5 shadow-xl z-20">
+        <!-- شخصية ريّون التفاعلية في الهيدر -->
+        <div class="flex items-center gap-3">
+            <button onclick="cycleHeaderAvatarExpression()" title="اضغط لتغيير تعبير ريّون!" class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-b from-cyan-500/30 to-emerald-500/30 border-2 border-cyan-400/70 overflow-visible flex items-center justify-center cursor-pointer group">
+                <div id="header-avatar-slot" class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center drop-shadow-md transition-transform group-hover:scale-110"></div>
+                <span id="header-expr-badge" class="absolute -bottom-1 -right-1 text-xs bg-amber-400 text-slate-950 font-black px-1.5 rounded-full shadow">😄</span>
+            </button>
+            <div>
+                <h1 class="text-base sm:text-xl font-black text-white">أبطال <span class="text-cyan-400">ريّون</span> 🚀</h1>
+                <p id="header-day-label" class="text-xs sm:text-sm text-emerald-400 font-extrabold">اليوم 1 من 30</p>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل، تحميل التطبيق للآيباد، والسكور -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+            <button onclick="openInstallModal()" class="px-3 py-2 rounded-xl bg-gradient-to-l from-amber-500/25 to-orange-500/25 hover:from-amber-500/35 hover:to-orange-500/35 border border-amber-400/60 text-amber-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer shadow">
+                <span>📲</span>
+                <span class="hidden sm:inline">حفظ كتطبيق آيباد</span>
+                <span class="sm:hidden">تطبيق</span>
+            </button>
+
+            <button onclick="showMapScreen()" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+                <span>🗺️</span>
+                <span>المسار</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 bg-slate-800 border border-amber-500/40 px-2.5 py-1.5 rounded-xl">
+                <span class="text-sm sm:text-base">⭐</span>
+                <span id="stars-count" class="font-black text-amber-400 text-sm sm:text-base">0</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 bg-slate-800 border border-emerald-500/40 px-2.5 py-1.5 rounded-xl">
+                <span class="text-sm sm:text-base">💎</span>
+                <span id="diamonds-count" class="font-black text-emerald-400 text-sm sm:text-base">0</span>
+            </div>
+
+            <button id="sound-toggle" onclick="toggleSound()" title="تشغيل/كتم الصوت" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm sm:text-base transition cursor-pointer">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="w-full max-w-4xl flex-1 flex flex-col justify-center my-4 z-10">
+
+        <!-- =========================================================
+             1. الشاشة الرئيسية: مسار الأبطال (30 يوم) + شخصية ريّون ستيف
+        ========================================================= -->
+        <section id="screen-map" class="bg-slate-900/90 border-2 border-cyan-500/40 rounded-3xl p-5 sm:p-8 shadow-2xl neon-cyan">
+            
+            <!-- بطاقة البطل التفاعلية في أعلى الخريطة -->
+            <div class="bg-gradient-to-l from-slate-800/95 via-slate-800/80 to-cyan-950/50 border border-slate-700 rounded-2xl p-4 sm:p-6 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
+                    <!-- شخصية ريّون الكبيرة القابلة للضغط لتغيير التعابير -->
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="relative cursor-pointer" onclick="triggerFunnyAvatarReaction(this)">
+                            <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-b from-cyan-500/20 to-emerald-500/20 border-2 border-emerald-400/60 flex items-center justify-center p-1 shadow-xl">
+                                <div id="main-hero-slot" class="w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center hero-float drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]"></div>
+                            </div>
+                            <span id="funny-bubble" class="absolute -top-2 -left-2 bg-amber-400 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full shadow-lg animate-bounce">
+                                اضغط علي! 😜
+                            </span>
+                        </div>
+                        <!-- زر وضع صورة ريّون الحقيقية -->
+                        <button onclick="triggerPhotoPicker()" class="text-xs bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <span>📸</span>
+                            <span id="photo-btn-label">إضافة وجه ريّون الحقيقي</span>
+                        </button>
+                    </div>
+
+                    <div>
+                        <span id="rank-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs mb-2">
+                            ⛏️ مستكشف المغامرة البطل
+                        </span>
+                        <h2 id="map-greeting" class="text-2xl sm:text-3xl font-black text-white mb-1">
+                            أهلاً يا بطل <span class="text-cyan-400">ريّون</span>!
+                        </h2>
+                        <p id="map-subtext" class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed">
+                            أنت واقف الآن عند <span class="text-amber-400 font-bold">اليوم 1</span>! خلّص مراحل اليوم وافتح ألعاب المكافأة عشان تتحرك خطوة جديدة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر بدء مغامرة اليوم -->
+                <div class="w-full sm:w-auto flex flex-col items-center gap-2">
+                    <button id="btn-start-today" onclick="startDailySession()" class="w-full sm:w-auto game-btn bg-gradient-to-l from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-lg sm:text-xl px-7 py-4 rounded-2xl border-emerald-700 shadow-xl cursor-pointer flex items-center justify-center gap-2">
+                        <span>🚀</span>
+                        <span id="btn-start-today-text">ابدأ مغامرة اليوم 1</span>
+                    </button>
+                    <span class="text-xs text-slate-400 font-bold">٣ مراحل + ٣ ألعاب مكافأة 🎮</span>
+                </div>
+            </div>
+
+            <!-- شريط التقدم العام للـ 30 يوم -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold mb-2">
+                    <span class="text-slate-300">تقدمك في مسار الـ 30 يوم:</span>
+                    <span id="progress-text" class="text-emerald-400">0 / 30 يوم مكتمل</span>
+                </div>
+                <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-l from-cyan-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-700" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- شبكة مسار الـ 30 يوم التفاعلية -->
+            <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                    <span>🗺️</span> خريطة مغامرات ريّون (30 يوم)
+                </h3>
+                <span class="text-xs text-slate-400">كل 5 أيام صندوق كنز! 🎁</span>
+            </div>
+
+            <div id="days-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2.5 sm:gap-3.5 pt-5 pb-2">
+                <!-- يتم توليد الأيام الـ 30 ديناميكياً مع وقوف شخصية ريّون على اليوم الحالي -->
+            </div>
+
+            <!-- شريط الحفظ وإعادة الضبط -->
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>💾 يتم حفظ أيامك ونجومك وصورتك تلقائياً في هذا الآيباد.</span>
+                <button onclick="openResetConfirm()" class="text-slate-500 hover:text-rose-400 underline transition cursor-pointer">
+                    إعادة ضبط المسار من البداية
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. شاشة التدريب اليومي (التنفس + الاختيار + الإيقاع الهادئ)
+        ========================================================= -->
+        <section id="screen-stage" class="hidden bg-slate-900/90 border-2 border-slate-700 rounded-3xl p-5 sm:p-8 shadow-2xl">
+            
+            <!-- رأس المرحلة -->
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span id="stage-icon" class="text-3xl sm:text-4xl">🏎️</span>
+                    <div>
+                        <span id="stage-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">المرحلة 1 من 3</span>
+                        <h3 id="stage-title" class="text-xl sm:text-2xl font-black text-white mt-0.5">ملعب روكيت ليق</h3>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex gap-2" id="stage-dots">
+                        <span class="w-3.5 h-3.5 rounded-full bg-cyan-400"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-700"></span>
+                        <span class="w-3.5 h-3.5 rounded-full bg-slate-700"></span>
+                    </div>
+                    <button onclick="showMapScreen()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-xl border border-slate-600 font-bold cursor-pointer">
+                        خروج للخريطة
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة أ: شحن الطاقة بالتنفس الهادئ -->
+            <div id="step-breathing" class="text-center py-2">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
+                    <div id="breath-hero-slot" onclick="triggerFunnyAvatarReaction(this)" class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center hero-float cursor-pointer drop-shadow-lg"></div>
+                    <p id="breath-story" class="text-slate-200 text-base sm:text-lg max-w-md text-center sm:text-right font-semibold">
+                        سيارتك على خط البداية! خذ نفس عميق وهادئ مع الدائرة لشحن التيربو 100%.
+                    </p>
+                </div>
+
+                <!-- دائرة التنفس التفاعلية -->
+                <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto my-5 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-dashed border-slate-700 animate-spin" style="animation-duration: 22s;"></div>
+                    <div id="breath-orb" class="breath-orb w-28 h-28 rounded-full flex flex-col items-center justify-center shadow-2xl">
+                        <span id="orb-emoji" class="text-4xl mb-1">⚡</span>
+                        <span id="orb-percent" class="font-black text-white text-xl">0%</span>
+                    </div>
+                </div>
+
+                <!-- تعليمات التنفس -->
+                <div class="min-h-[4rem] flex flex-col items-center justify-center mb-5">
+                    <p id="breath-instruction" class="text-2xl sm:text-3xl font-black text-cyan-400">
+                        اضغط الزر بالأسفل لبدء شحن الطاقة
+                    </p>
+                    <p id="breath-sub" class="text-sm text-slate-400 mt-1">تنفس بهدوء وبدون استعجال</p>
+                </div>
+
+                <button id="btn-start-breath" onclick="runBreathingCycle()" class="game-btn bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-lg sm:text-xl px-8 py-4 rounded-2xl border-cyan-700 shadow-lg cursor-pointer">
+                    اشحن الطاقة الآن 🔋
+                </button>
+            </div>
+
+            <!-- الخطوة ب: الاختيار والتحدث بالإيقاع الهادئ -->
+            <div id="step-speaking" class="hidden py-2">
+                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-center mb-5 flex items-center justify-center gap-3">
+                    <div id="speaking-hero-slot" class="w-14 h-14 flex items-center justify-center"></div>
+                    <span class="text-emerald-300 font-extrabold text-sm sm:text-base">✅ تم شحن الطاقة 100%! اختر حركتك يا ريّون:</span>
+                </div>
+
+                <!-- أزرار الاختيارات -->
+                <div id="choices-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 max-w-2xl mx-auto">
+                    <!-- تملأ ديناميكياً -->
+                </div>
+
+                <!-- منطقة المؤشر البصري للكلام الهادئ -->
+                <div id="pacing-box" class="hidden bg-slate-800/95 border-2 border-cyan-500/50 rounded-2xl p-5 sm:p-6 text-center shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700">
+                        <span class="text-sm font-bold text-cyan-300">🎯 اقرأ أو قُل الجملة مع الضوء المتحرك بهدوء:</span>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="text-slate-400">سرعة الضوء:</span>
+                            <button id="speed-slow" onclick="setPacingSpeed(950)" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-black cursor-pointer">هادئ جداً 🐢</button>
+                            <button id="speed-med" onclick="setPacingSpeed(650)" class="px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 font-bold cursor-pointer">متوسط 🚶</button>
+                        </div>
+                    </div>
+
+                    <!-- الكلمات المضيئة -->
+                    <div id="words-display" class="text-2xl sm:text-3xl font-bold leading-relaxed my-6 min-h-[5rem] flex flex-wrap items-center justify-center"></div>
+
+                    <!-- أزرار التحكم وفتح لعبة المكافأة المطورة -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+                        <button onclick="replayPacing()" class="game-btn bg-slate-700 hover:bg-slate-600 text-white font-bold px-5 py-3.5 rounded-xl border-slate-900 flex items-center gap-2 cursor-pointer">
+                            <span>🔄</span> أعد تشغيل الضوء
+                        </button>
+                        <button onclick="openRewardMiniGame()" class="game-btn bg-gradient-to-l from-amber-400 to-emerald-400 hover:from-amber-300 hover:to-emerald-300 text-slate-950 font-black text-lg sm:text-xl px-7 py-3.5 rounded-xl border-emerald-700 flex items-center gap-2 shadow-xl cursor-pointer">
+                            <span>🎮</span> أحسنت يا بطل! افتح المكافأة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. شاشة الألعاب المصغرة المطورة (مكافأة 20 ثانية بعد كل مرحلة)
+        ========================================================= -->
+        <section id="screen-minigame" class="hidden bg-slate-900/95 border-2 border-amber-400/60 rounded-3xl p-4 sm:p-6 shadow-2xl neon-amber">
+            <!-- شريط معلومات اللعبة المصغرة -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-slate-800/90 px-4 py-2.5 rounded-2xl border border-slate-700">
+                <div class="flex items-center gap-2.5">
+                    <span id="mg-icon" class="text-2xl sm:text-3xl">⚽</span>
+                    <div>
+                        <h3 id="mg-title" class="font-black text-white text-base sm:text-xl">مكافأة روكيت ليق تيربو</h3>
+                        <p id="mg-hint" class="text-xs text-cyan-300 font-bold">اسحب السيارة بإصبعك أو استخدم الأزرار لتسجيل الأهداف!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div id="mg-combo-badge" class="hidden bg-amber-500/20 border border-amber-400 px-2.5 py-1 rounded-xl text-amber-300 font-black text-xs sm:text-sm animate-bounce">
+                        كومبو x2 🔥
+                    </div>
+                    <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-emerald-500/40">
+                        <span class="text-xs text-slate-400 ml-1">النقاط:</span>
+                        <span id="mg-score" class="font-black text-emerald-400 text-lg">0</span>
+                    </div>
+                    <div class="bg-slate-900 px-3 py-1.5 rounded-xl border border-amber-500/40">
+                        <span class="text-xs text-slate-400 ml-1">الوقت:</span>
+                        <span id="mg-timer" class="font-black text-amber-400 text-lg">20</span>
+                        <span class="text-xs text-amber-400">ث</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حاوية الكانفاس المتجاوبة للآيباد -->
+            <div class="relative w-full h-72 sm:h-96 bg-slate-950 rounded-2xl border-2 border-slate-700 overflow-hidden shadow-inner">
+                <canvas id="mini-game-canvas"></canvas>
+            </div>
+
+            <!-- أزرار التحكم باللمس للآيباد -->
+            <div id="touch-controls" class="mt-4 flex items-center justify-center gap-3 sm:gap-4">
+                <!-- تتغير تلقائياً حسب اللعبة -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. شاشة إتمام اليوم والاحتفال وتقدم الشخصية في المسار
+        ========================================================= -->
+        <section id="screen-day-complete" class="hidden bg-slate-900/95 border-2 border-amber-400/60 rounded-3xl p-6 sm:p-10 text-center shadow-2xl neon-amber">
+            <!-- شخصية ريّون تضحك وتحتفل -->
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-4 cursor-pointer flex items-center justify-center" onclick="triggerFunnyAvatarReaction(this)">
+                <div id="complete-hero-slot" class="w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center hero-float drop-shadow-[0_12px_18px_rgba(251,191,36,0.35)]"></div>
+            </div>
+
+            <div id="milestone-banner" class="hidden inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 font-black text-sm mb-3 animate-pulse">
+                🎁 فتحت صندوق كنز الإنجاز!
+            </div>
+
+            <h2 id="day-complete-title" class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-400 to-emerald-400 mb-3">
+                كفو يا بطل يا ريّون! 🎉
+            </h2>
+            <p id="day-complete-msg" class="text-slate-200 text-base sm:text-xl max-w-xl mx-auto mb-6 leading-relaxed">
+                أتممت مغامرة اليوم وألعاب المكافأة بنجاح! شوف شخصيتك كيف تتقدم خطوة جديدة في مسار الـ 30 يوم.
+            </p>
+
+            <!-- الجوائز المكتسبة اليوم -->
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
+                <div class="bg-slate-800/90 border border-amber-500/40 rounded-2xl p-4">
+                    <div class="text-3xl mb-1">⭐</div>
+                    <div id="earned-stars-today" class="text-3xl font-black text-amber-400">+3</div>
+                    <div class="text-xs text-slate-400 font-bold">نجوم اليوم</div>
+                </div>
+                <div class="bg-slate-800/90 border border-emerald-500/40 rounded-2xl p-4">
+                    <div class="text-3xl mb-1">💎</div>
+                    <div id="earned-diamonds-today" class="text-3xl font-black text-emerald-400">+30</div>
+                    <div class="text-xs text-slate-400 font-bold">ألماس ومكافآت اليوم</div>
+                </div>
+            </div>
+
+            <button onclick="goToMapAndAnimateStep()" class="game-btn bg-gradient-to-l from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-xl px-8 py-4 rounded-2xl border-emerald-700 shadow-lg cursor-pointer">
+                شاهد تقدمك في الخريطة 🗺️
+            </button>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         نافذة تحميل وتثبيت التطبيق على شاشة الآيباد الرئيسية (PWA)
+    ========================================================= -->
+    <div id="install-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-cyan-500/60 rounded-3xl p-6 sm:p-8 max-w-lg w-full text-right shadow-2xl neon-cyan">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img id="preview-app-icon" src="" alt="أيقونة تطبيق أبطال ريّون" class="w-14 h-14 rounded-2xl border-2 border-cyan-400 shadow-lg">
+                    <div>
+                        <h3 class="text-xl font-black text-white">تثبيت "أبطال ريّون" على الآيباد 📲</h3>
+                        <p class="text-xs text-emerald-400 font-bold">يعمل كتطبيق مستقل بأيقونة خاصة وبدون إنترنت!</p>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-black flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-200 bg-slate-800/80 p-4 rounded-2xl border border-slate-700 mb-5">
+                <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-black flex items-center justify-center shrink-0 text-xs">1</span>
+                    <p>اضغط زر <strong>"تحميل ملف التطبيق (Rayoon_Hero_App.html)"</strong> بالأسفل لحفظه في ملفات الآيباد (Files).</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-black flex items-center justify-center shrink-0 text-xs">2</span>
+                    <p>افتح الملف المحفوظ باستخدام متصفح <strong>Safari</strong> على الآيباد.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-emerald-400 text-slate-950 font-black flex items-center justify-center shrink-0 text-xs">3</span>
+                    <p>اضغط على زر المشاركة <strong>(Share ⬆️)</strong> في أعلى Safari ثم اختر <strong>"إضافة إلى الصفحة الرئيسية" (Add to Home Screen)</strong>، وسيظهر التطبيق بأيقونته بجانب روبلوكس وماينكرافت!</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="downloadStandaloneApp()" class="flex-1 game-btn bg-gradient-to-l from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-base py-3.5 px-5 rounded-2xl border-emerald-700 shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <span>⬇️</span>
+                    <span>تحميل ملف التطبيق للآيباد</span>
+                </button>
+                <button onclick="closeInstallModal()" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد إعادة الضبط -->
+    <div id="reset-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="text-xl font-black text-white mb-2">إعادة ضبط المسار؟</h3>
+            <p class="text-sm text-slate-300 mb-6">سيتم تصفير الأيام المكتملة والنجوم والألماس والعودة لليوم الأول.</p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">
+                    نعم، ابدأ من جديد
+                </button>
+                <button onclick="closeResetConfirm()" class="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold cursor-pointer">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="w-full max-w-4xl text-center text-slate-500 text-xs py-2 z-10">
+        💡 اضغط على <strong class="text-slate-400">ريّون ستيف</strong> لتغيير تعابيره المضحكة، أو اضغط <strong class="text-amber-400/80">حفظ كتطبيق آيباد</strong> لتثبيته على الشاشة الرئيسية!
+    </footer>
+
+    <script>
+        /* =========================================================
+           1. توليد أيقونة التطبيق للآيباد (Apple Touch Icon) + Manifest
+           تظهر على شاشة الآيباد الرئيسية بجانب روبلوكس وماينكرافت
+        ========================================================= */
+        function generateAppIconAndManifest() {
+            const iconCanvas = document.createElement('canvas');
+            iconCanvas.width = 180;
+            iconCanvas.height = 180;
+            const ctx = iconCanvas.getContext('2d');
+
+            // خلفية متدرجة نيون فخمة للأيقونة
+            const grad = ctx.createLinearGradient(0, 0, 180, 180);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(0.5, '#0e7490');
+            grad.addColorStop(1, '#059669');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 180, 180);
+
+            // إطار داخلي مضيء
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(10, 10, 160, 160);
+
+            // رسم معول الألماس وتاج البطولة
+            ctx.font = '72px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('⛏️', 90, 74);
+
+            ctx.font = '36px Cairo, sans-serif';
+            ctx.fillText('👑', 90, 28);
+
+            // اسم التطبيق أسفل الأيقونة
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 24px Cairo, sans-serif';
+            ctx.fillText('أبطال ريّون', 90, 144);
+
+            const iconDataUrl = iconCanvas.toDataURL('image/png');
+            const appleLink = document.getElementById('apple-touch-icon-link');
+            if (appleLink) appleLink.href = iconDataUrl;
+
+            const previewIcon = document.getElementById('preview-app-icon');
+            if (previewIcon) previewIcon.src = iconDataUrl;
+
+            // إنشاء Web App Manifest ديناميكياً
+            const manifest = {
+                name: "مغامرة البطل ريّون - مسار الـ 30 يوم",
+                short_name: "أبطال ريّون",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#070b14",
+                theme_color: "#0b1120",
+                orientation: "any",
+                icons: [
+                    { src: iconDataUrl, sizes: "180x180", type: "image/png" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const manifestLink = document.getElementById('manifest-link');
+            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+        }
+
+        function openInstallModal() {
+            playClickSound();
+            document.getElementById('install-modal').classList.remove('hidden');
+        }
+
+        function closeInstallModal() {
+            playClickSound();
+            document.getElementById('install-modal').classList.add('hidden');
+        }
+
+        // تحميل نسخة HTML كاملة ومستقلة تماماً للآيباد (تحتفظ حتى بصورة ريّون وتقدمه!)
+        function downloadStandaloneApp() {
+            playFanfare();
+            const docClone = document.documentElement.cloneNode(true);
+            // تضمين البيانات المحفوظة حالياً كقيمة افتراضية داخل الملف المحمّل
+            const injectedScript = docClone.querySelector('#injected-backup-data');
+            if (injectedScript) injectedScript.remove();
+
+            const backupTag = document.createElement('script');
+            backupTag.id = 'injected-backup-data';
+            backupTag.textContent = `window.__RAYOON_BAKED_DATA__ = ${JSON.stringify(progressData)};`;
+            docClone.querySelector('head').appendChild(backupTag);
+
+            const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Rayoon_Hero_App.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        /* =========================================================
+           2. شخصية "ريّون ستيف" بوجهه الحقيقي + جسم ماينكرافت + 3 تعابير مضحكة
+        ========================================================= */
+        function triggerPhotoPicker() {
+            playClickSound();
+            document.getElementById('photo-upload-input').click();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    // قص الصورة بشكل دائري مركز على الوجه وتصغيرها لحفظها بسلاسة في localStorage
+                    const cropCanvas = document.createElement('canvas');
+                    cropCanvas.width = 240;
+                    cropCanvas.height = 240;
+                    const cCtx = cropCanvas.getContext('2d');
+
+                    const size = Math.min(img.width, img.height);
+                    const sx = (img.width - size) / 2;
+                    const sy = Math.max(0, (img.height - size) * 0.25); // التركيز على الرأس والوجه
+                    cCtx.drawImage(img, sx, sy, size, size, 0, 0, 240, 240);
+
+                    progressData.realFaceDataUrl = cropCanvas.toDataURL('image/jpeg', 0.88);
+                    saveProgress();
+                    refreshAllAvatars();
+                    playBoingSound();
+                    triggerConfetti();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function buildRayoonSteveSVG(expressionKey = 'normal', extraClass = '') {
+            const isSilly = expressionKey === 'silly';
+            const isLaughing = expressionKey === 'laughing';
+            const hasRealPhoto = Boolean(progressData.realFaceDataUrl);
+
+            // رفع الذراع في وضع الضحك والاحتفال
+            const rightArmTransform = isLaughing
+                ? 'transform="translate(22, 68) rotate(-138)"'
+                : 'transform="translate(24, 68) rotate(12)"';
+
+            // إضافات فكاهية فوق الرأس سواء بالصورة الحقيقية أو الافتراضية
+            const funnyEffectsOverlay = isSilly
+                ? `
+                    <!-- نظارة تيربو مضحكة + لسان بارز للضحك -->
+                    <g transform="translate(53, 56)">
+                        <path d="M-4 0 Q0 12 5 9 Q8 7 5 0 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.4"/>
+                        <line x1="0.5" y1="0.5" x2="1" y2="6.5" stroke="#e11d48" stroke-width="1.1" stroke-linecap="round"/>
+                    </g>
+                    <text x="76" y="24" font-size="16">😜</text>
+                  `
+                : isLaughing
+                    ? `
+                        <!-- تأثير الضحك والنجوم حول الرأس -->
+                        <text x="14" y="24" font-size="15">😂</text>
+                        <text x="76" y="22" font-size="15">⭐</text>
+                      `
+                    : '';
+
+            // قسم الرأس: يستخدم صورة ريّون الحقيقية إذا تم اختيارها، أو وجه ريّون المدمج
+            let headMarkup = '';
+            if (hasRealPhoto) {
+                const headTilt = isSilly ? 'transform="rotate(-6 53 40)"' : isLaughing ? 'transform="scale(1.06) translate(-3 -2)"' : '';
+                headMarkup = `
+                    <defs>
+                        <clipPath id="rayoon-real-face-clip">
+                            <rect x="31" y="14" width="44" height="48" rx="20"/>
+                        </clipPath>
+                    </defs>
+                    <g ${headTilt}>
+                        <!-- إطار نيون خفيف حول وجه ريّون الحقيقي -->
+                        <rect x="30" y="13" width="46" height="50" rx="21" fill="#f3c8a8" stroke="#38bdf8" stroke-width="2.2"/>
+                        <image href="${progressData.realFaceDataUrl}" x="31" y="14" width="44" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#rayoon-real-face-clip)"/>
+                        ${funnyEffectsOverlay}
+                    </g>
+                `;
+            } else {
+                const rightEyeMarkup = isSilly
+                    ? `<path d="M55 42 Q60 37 65 42" fill="none" stroke="#29170d" stroke-width="2.8" stroke-linecap="round"/>`
+                    : `<ellipse cx="60" cy="42" rx="4.6" ry="5.2" fill="#2b170c"/><circle cx="61.5" cy="40.3" r="1.6" fill="#ffffff"/>`;
+
+                const mouthMarkup = isLaughing
+                    ? `<path d="M44 51 Q53 63 62 51 Z" fill="#7f1d1d" stroke="#2b170c" stroke-width="1.8" stroke-linejoin="round"/><path d="M46 51.5 H60" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/><path d="M48 56.5 Q53 60.5 58 56.5 Z" fill="#fb7185"/>`
+                    : isSilly
+                        ? `<path d="M46 51 Q53 56 60 51" fill="none" stroke="#2b170c" stroke-width="2.2" stroke-linecap="round"/><path d="M51.5 53.5 Q54.5 64 58.5 62 Q61 60.5 58.5 53.5 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.3"/>`
+                        : `<path d="M45 51 Q53 58 61 51" fill="none" stroke="#2b170c" stroke-width="2.4" stroke-linecap="round"/>`;
+
+                headMarkup = `
+                    <g>
+                        <ellipse cx="32" cy="43" rx="4.5" ry="6.5" fill="#ecc09e" stroke="#c8946e" stroke-width="1.4"/>
+                        <ellipse cx="74" cy="43" rx="4.5" ry="6.5" fill="#ecc09e" stroke="#c8946e" stroke-width="1.4"/>
+                        <rect x="34" y="21" width="38" height="40" rx="16" fill="#f3c8a8" stroke="#c99672" stroke-width="1.6"/>
+                        <circle cx="41" cy="48" r="3.5" fill="#fda4af" opacity="0.45"/>
+                        <circle cx="65" cy="48" r="3.5" fill="#fda4af" opacity="0.45"/>
+                        <ellipse cx="46" cy="42" rx="4.6" ry="5.2" fill="#2b170c"/>
+                        <circle cx="47.5" cy="40.3" r="1.6" fill="#ffffff"/>
+                        ${rightEyeMarkup}
+                        <path d="M41 35 Q46 32.5 51 35" fill="none" stroke="#5c361d" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M55 35 Q60 32.5 65 35" fill="none" stroke="#5c361d" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M53 43 L51.8 48 L54.5 48.5" fill="none" stroke="#b9825c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        ${mouthMarkup}
+                        <path d="M32 32 C30 20, 40 12, 53 12 C66 12, 76 20, 74 32 C72 25, 65 22, 58 24 C53 20, 45 21, 41 25 C37 24, 34 27, 32 32 Z" fill="#6b3e21" stroke="#452511" stroke-width="1.5" stroke-linejoin="round"/>
+                        <circle cx="38" cy="19" r="6" fill="#784626"/>
+                        <circle cx="48" cy="15" r="7" fill="#6b3e21"/>
+                        <circle cx="58" cy="15" r="7" fill="#784626"/>
+                        <circle cx="67" cy="20" r="6" fill="#6b3e21"/>
+                        ${isLaughing ? '<text x="76" y="22" font-size="14">😂</text>' : ''}
+                    </g>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 110 122" class="w-full h-full overflow-visible ${extraClass}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شخصية ريّون ستيف">
+                    <!-- معول الألماس المضيء في اليد -->
+                    <g transform="translate(76, 36) rotate(22)">
+                        <rect x="6" y="14" width="6" height="44" rx="2" fill="#854d0e" stroke="#451a03" stroke-width="1.5"/>
+                        <path d="M-8 14 Q9 2 26 14 L21 20 Q9 11 -3 20 Z" fill="#22d3ee" stroke="#0891b2" stroke-width="1.8" stroke-linejoin="round"/>
+                        <polygon points="6,10 12,10 9,5" fill="#a5f3fc"/>
+                    </g>
+
+                    <!-- الذراع اليمنى -->
+                    <g ${rightArmTransform}>
+                        <rect x="-8" y="0" width="16" height="28" rx="3" fill="#e0a982" stroke="#9a6342" stroke-width="1.5"/>
+                        <rect x="-9" y="-2" width="18" height="10" rx="2" fill="#14b8a6" stroke="#0f766e" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- أرجل ستيف من ماينكرافت -->
+                    <rect x="37" y="88" width="15" height="26" rx="3" fill="#3730a3" stroke="#1e1b4b" stroke-width="1.5"/>
+                    <rect x="37" y="107" width="15" height="7" rx="2" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+                    <rect x="54" y="88" width="15" height="26" rx="3" fill="#4338ca" stroke="#1e1b4b" stroke-width="1.5"/>
+                    <rect x="54" y="107" width="15" height="7" rx="2" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+
+                    <!-- قميص ستيف الفيروزي -->
+                    <rect x="36" y="62" width="34" height="28" rx="4" fill="#14b8a6" stroke="#0f766e" stroke-width="1.8"/>
+                    <path d="M47 62 L53 68 L59 62" fill="#e0a982" stroke="#0f766e" stroke-width="1.2"/>
+
+                    <!-- الذراع اليسرى -->
+                    <g transform="translate(76, 70) rotate(-18)">
+                        <rect x="-8" y="0" width="16" height="26" rx="3" fill="#e0a982" stroke="#9a6342" stroke-width="1.5"/>
+                        <rect x="-9" y="-2" width="18" height="10" rx="2" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- الرأس -->
+                    ${headMarkup}
+                </svg>
+            `;
+        }
+
+        function renderAvatarIntoSlot(slotId, expressionKey = 'normal', extraClass = '') {
+            const slot = document.getElementById(slotId);
+            if (slot) {
+                slot.innerHTML = buildRayoonSteveSVG(expressionKey, extraClass);
+            }
+        }
+
+        function refreshAllAvatars() {
+            const expr = EXPRESSION_CYCLE[headerAvatarIdx];
+            renderAvatarIntoSlot('header-avatar-slot', expr);
+            renderAvatarIntoSlot('main-hero-slot', expr);
+            renderAvatarIntoSlot('breath-hero-slot', 'normal');
+            renderAvatarIntoSlot('speaking-hero-slot', 'laughing');
+            renderAvatarIntoSlot('complete-hero-slot', 'laughing');
+
+            const label = document.getElementById('photo-btn-label');
+            if (label && progressData.realFaceDataUrl) {
+                label.textContent = "تغيير صورة وجه ريّون 📸";
+            }
+            renderMapScreen(false);
+        }
+
+        const EXPRESSION_CYCLE = ['normal', 'silly', 'laughing'];
+        const EXPRESSION_BADGES = { normal: '😄', silly: '😜', laughing: '😂' };
+        let headerAvatarIdx = 0;
+
+        function cycleHeaderAvatarExpression() {
+            playBoingSound();
+            headerAvatarIdx = (headerAvatarIdx + 1) % EXPRESSION_CYCLE.length;
+            const expr = EXPRESSION_CYCLE[headerAvatarIdx];
+            renderAvatarIntoSlot('header-avatar-slot', expr);
+            const badge = document.getElementById('header-expr-badge');
+            if (badge) badge.textContent = EXPRESSION_BADGES[expr];
+
+            const slot = document.getElementById('header-avatar-slot');
+            if (slot) {
+                slot.classList.remove('hero-bounce-funny');
+                void slot.offsetWidth;
+                slot.classList.add('hero-bounce-funny');
+            }
+        }
+
+        function triggerFunnyAvatarReaction(containerEl) {
+            playBoingSound();
+            const currentExpr = containerEl.dataset.expr || 'normal';
+            const nextIdx = (EXPRESSION_CYCLE.indexOf(currentExpr) + 1) % EXPRESSION_CYCLE.length;
+            const nextExpr = EXPRESSION_CYCLE[nextIdx];
+            containerEl.dataset.expr = nextExpr;
+
+            const slot = containerEl.querySelector('[id$="-slot"]') || containerEl;
+            slot.innerHTML = buildRayoonSteveSVG(nextExpr);
+            slot.classList.remove('hero-bounce-funny');
+            void slot.offsetWidth;
+            slot.classList.add('hero-bounce-funny');
+
+            const bubble = document.getElementById('funny-bubble');
+            if (bubble) {
+                const phrases = {
+                    normal: "جاهز للمغامرة! 🚀",
+                    silly: "مطلع لساني! 😜",
+                    laughing: "ههههاي! بطل ماينكرافت! 😂"
+                };
+                bubble.textContent = phrases[nextExpr];
+            }
+        }
+
+        /* =========================================================
+           3. نظام المؤثرات الصوتية (Web Audio API)
+        ========================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playTone(freqStart, freqEnd, duration, type = 'sine', vol = 0.15) {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            const now = audioCtx.currentTime;
+            osc.frequency.setValueAtTime(freqStart, now);
+            if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+            gain.gain.setValueAtTime(vol, now);
+            gain.gain.exponentialRampToValueAtTime(0.005, now + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration);
+        }
+
+        function playClickSound() { playTone(520, 780, 0.08, 'sine', 0.14); }
+        function playWordTick() { playTone(440, 440, 0.1, 'triangle', 0.08); }
+        function playJumpSound() { playTone(280, 640, 0.18, 'sine', 0.16); }
+        function playBreakSound() { playTone(180, 70, 0.14, 'square', 0.14); }
+        function playBoingSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const now = audioCtx.currentTime;
+            osc.frequency.setValueAtTime(260, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.14);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.28);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+        }
+
+        function playFanfare() {
+            if (!soundEnabled) return;
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                setTimeout(() => playTone(freq, freq * 1.04, 0.28, 'triangle', 0.16), idx * 95);
+            });
+        }
+
+        function playBreathSound(phase, durationSec) {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const now = audioCtx.currentTime;
+            if (phase === 'inhale') {
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(380, now + durationSec);
+                gain.gain.setValueAtTime(0.02, now);
+                gain.gain.linearRampToValueAtTime(0.13, now + durationSec);
+            } else if (phase === 'hold') {
+                osc.frequency.setValueAtTime(380, now);
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.linearRampToValueAtTime(0.09, now + durationSec);
+            } else {
+                osc.frequency.setValueAtTime(380, now);
+                osc.frequency.linearRampToValueAtTime(200, now + durationSec);
+                gain.gain.setValueAtTime(0.11, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + durationSec);
+            }
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + durationSec);
+        }
+
+        /* =========================================================
+           4. حفظ التقدم والسكور تلقائياً (localStorage + Baked Backup)
+        ========================================================= */
+        const STORAGE_KEY = 'rayoon_30day_pwa_v2';
+
+        let progressData = {
+            currentDay: 1,
+            completedDays: [],
+            stars: 0,
+            diamonds: 0,
+            realFaceDataUrl: null
+        };
+
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    progressData = { ...progressData, ...parsed };
+                } else if (window.__RAYOON_BAKED_DATA__) {
+                    progressData = { ...progressData, ...window.__RAYOON_BAKED_DATA__ };
+                    saveProgress();
+                }
+            } catch (e) {
+                console.error("Load error:", e);
+            }
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+            } catch (e) {
+                console.error("Save error:", e);
+            }
+        }
+
+        /* =========================================================
+           5. خريطة الـ 30 يوم
+        ========================================================= */
+        const MILESTONES = {
+            5: { icon: "🛡️", label: "درع البرونز" },
+            10: { icon: "⛏️", label: "معول الألماس" },
+            15: { icon: "🚀", label: "سيارة الصاروخ" },
+            20: { icon: "👑", label: "تاج روبلوكس" },
+            25: { icon: "⚡", label: "درع الأسطورة" },
+            30: { icon: "🏆", label: "كأس البطل العالمي" }
+        };
+
+        function getRankTitle(completedCount) {
+            if (completedCount >= 30) return "🏆 أسطورة الأبطال (30/30)";
+            if (completedCount >= 20) return "👑 قائد روبلوكس الخارق";
+            if (completedCount >= 10) return "💎 صائد ألماس ماينكرافت";
+            if (completedCount >= 5)  return "🚀 كابتن تيربو روكيت ليق";
+            return "⛏️ مستكشف المغامرة البطل";
+        }
+
+        function renderMapScreen(animateStep = false) {
+            document.getElementById('stars-count').textContent = progressData.stars;
+            document.getElementById('diamonds-count').textContent = progressData.diamonds;
+            document.getElementById('header-day-label').textContent = `اليوم ${progressData.currentDay} من 30`;
+
+            const completedCount = progressData.completedDays.length;
+            document.getElementById('rank-badge').textContent = getRankTitle(completedCount);
+            document.getElementById('progress-text').textContent = `${completedCount} / 30 يوم مكتمل`;
+            const pct = Math.min(100, Math.round((completedCount / 30) * 100));
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+            const startBtnText = document.getElementById('btn-start-today-text');
+            const mapSubtext = document.getElementById('map-subtext');
+
+            if (completedCount >= 30) {
+                renderAvatarIntoSlot('main-hero-slot', 'laughing');
+                startBtnText.textContent = "العب جولة إضافية 🏆";
+                mapSubtext.innerHTML = `ما شاء الله يا <span class="text-amber-400 font-bold">ريّون</span>! أتممت مسار الـ 30 يوم بالكامل وأصبحت أسطورة!`;
+            } else {
+                renderAvatarIntoSlot('main-hero-slot', 'normal');
+                startBtnText.textContent = `ابدأ مغامرة اليوم ${progressData.currentDay}`;
+                mapSubtext.innerHTML = `أنت واقف الآن عند <span class="text-amber-400 font-bold">اليوم ${progressData.currentDay}</span>! خلّص مراحل اليوم وافتح ألعاب المكافأة.`;
+            }
+
+            const grid = document.getElementById('days-grid');
+            grid.innerHTML = '';
+
+            for (let day = 1; day <= 30; day++) {
+                const isCompleted = progressData.completedDays.includes(day);
+                const isCurrent = (day === progressData.currentDay && completedCount < 30);
+                const milestone = MILESTONES[day];
+
+                const node = document.createElement('div');
+                let baseClasses = "day-node relative rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-center min-h-[4.8rem] sm:min-h-[5.6rem] border-2 text-center ";
+
+                if (isCurrent) {
+                    baseClasses += "bg-gradient-to-b from-cyan-900/90 to-slate-800 border-cyan-400 day-node-active cursor-pointer";
+                    node.onclick = () => startDailySession();
+                } else if (isCompleted) {
+                    baseClasses += "bg-emerald-950/60 border-emerald-500/60 text-emerald-300";
+                } else {
+                    baseClasses += "bg-slate-800/50 border-slate-700/70 text-slate-400";
+                }
+                node.className = baseClasses;
+
+                if (isCurrent) {
+                    const heroOverlay = document.createElement('div');
+                    heroOverlay.className = `w-13 h-13 sm:w-15 sm:h-15 flex items-center justify-center -mt-7 mb-0.5 drop-shadow-[0_6px_8px_rgba(0,0,0,0.85)] ${animateStep ? 'hero-step-jump' : 'hero-float'}`;
+                    heroOverlay.innerHTML = buildRayoonSteveSVG(animateStep ? 'laughing' : 'normal');
+                    node.appendChild(heroOverlay);
+                }
+
+                const dayNum = document.createElement('span');
+                dayNum.className = `text-sm sm:text-base font-black ${isCurrent ? 'text-cyan-300' : isCompleted ? 'text-emerald-300' : 'text-slate-400'}`;
+                dayNum.textContent = `يوم ${day}`;
+                node.appendChild(dayNum);
+
+                const statusBadge = document.createElement('span');
+                statusBadge.className = "text-xs sm:text-sm mt-0.5 font-bold";
+                if (isCompleted) {
+                    statusBadge.textContent = milestone ? `✅ ${milestone.icon}` : "✅";
+                } else if (isCurrent) {
+                    statusBadge.textContent = milestone ? `🎯 ${milestone.icon}` : "🎯 انطلق";
+                } else {
+                    statusBadge.textContent = milestone ? milestone.icon : "🔒";
+                }
+                node.appendChild(statusBadge);
+
+                grid.appendChild(node);
+            }
+        }
+
+        function showMapScreen(animateStep = false) {
+            clearInterval(pacingInterval);
+            clearInterval(mgTimerInterval);
+            cancelAnimationFrame(mgAnimFrame);
+
+            document.getElementById('screen-stage').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-day-complete').classList.add('hidden');
+            document.getElementById('screen-map').classList.remove('hidden');
+            renderMapScreen(animateStep);
+        }
+
+        /* =========================================================
+           6. المراحل اليومية + الألعاب المصغرة المطورة كمكافأة
+        ========================================================= */
+        const stageTemplates = [
+            {
+                id: 'rocket',
+                title: "ملعب روكيت ليق ⚽",
+                icon: "🏎️",
+                orbTheme: "",
+                orbEmoji: "⚡",
+                story: "سيارتك على خط البداية! خذ نفس عميق وهادئ مع الدائرة لشحن التيربو 100%.",
+                mgTitle: "مكافأة روكيت ليق تيربو ⚽",
+                mgIcon: "🏎️",
+                mgHint: "اسحب السيارة بإصبعك يميناً ويساراً واضغط تيربو لتسجيل الأهداف!",
+                choiceSets: [
+                    [
+                        { label: "تسديدة الصاروخ الطائر 🚀", icon: "🚀", sentence: "أنا أشحن التيربو بهدوء وأسدد الكرة نحو المرمى بقوة" },
+                        { label: "تصدّي الحارس الأسطوري 🛡️", icon: "🛡️", sentence: "أطير في الهواء بهدوء وأحمي مرماي من الهدف" }
+                    ],
+                    [
+                        { label: "مراوغة سريعة بالملعب ⚡", icon: "⚡", sentence: "أتجاوز الخصم بذكاء وأمرر الكرة لصديقي في الفريق" },
+                        { label: "هدف الفوز الذهبي 🏆", icon: "🏆", sentence: "أركز في التسديدة بهدوء وأسجل هدفاً رائعاً" }
+                    ]
+                ]
+            },
+            {
+                id: 'minecraft',
+                title: "كهف الألماس في ماينكرافت 💎",
+                icon: "⛏️",
+                orbTheme: "emerald-theme",
+                orbEmoji: "💎",
+                story: "وصلنا لعمق الكهف! خذ نفس هادئ لشحن طاقة الفأس السحري قبل تكسير الصخور.",
+                mgTitle: "مكافأة تعدين ماينكرافت ⛏️",
+                mgIcon: "💎",
+                mgHint: "المس مكعبات الألماس والزمرد بسرعة لتكسيرها واحذر من الـ TNT!",
+                choiceSets: [
+                    [
+                        { label: "تعدين الألماس الأزرق 💎", icon: "💎", sentence: "أستخدم فأس الألماس بهدوء لأجمع الكنوز الثمينة" },
+                        { label: "بناء قلعة محصنة 🏰", icon: "🏰", sentence: "أبني بيتي الآمن قبل أن يأتي الليل في اللعبة" }
+                    ],
+                    [
+                        { label: "فتح بوابة النذر 🔥", icon: "🔥", sentence: "أرتب مكعبات السبج بتركيز لأفتح البوابة السرية" },
+                        { label: "ترويض الذئب الوفي 🐺", icon: "🐺", sentence: "أقترب من الذئب بهدوء ليصبح صديقي في المغامرة" }
+                    ]
+                ]
+            },
+            {
+                id: 'roblox',
+                title: "تحدي الأوبي في روبلوكس 🏃‍♂️",
+                icon: "🧱",
+                orbTheme: "roblox-theme",
+                orbEmoji: "🌟",
+                story: "قدامك جسر الليزر المتحرك! خذ نفس عميق يثبّت توازنك قبل القفز.",
+                mgTitle: "مكافأة باركور روبلوكس 🌟",
+                mgIcon: "🏃‍♂️",
+                mgHint: "اقفز (أو قفزة مزدوجة!) فوق المنصات واجمع النجوم والتيجان الذهبية!",
+                choiceSets: [
+                    [
+                        { label: "القفز فوق منصات الليزر 🌈", icon: "🌈", sentence: "أقفز من منصة إلى أخرى بتركيز وبدون أي استعجال" },
+                        { label: "الوصول لنقطة الحفظ 🚩", icon: "🚩", sentence: "أصل إلى نقطة الحفظ بأمان وأفوز بالمرحلة" }
+                    ],
+                    [
+                        { label: "تفعيل درع السرعة الخارقة 👟", icon: "👟", sentence: "أتحكم في خطواتي بهدوء حتى أصل إلى القمة" },
+                        { label: "رفع كأس البطولة 👑", icon: "👑", sentence: "أنا البطل ريّون وأستطيع الكلام بهدوء وثقة دائماً" }
+                    ]
+                ]
+            }
+        ];
+
+        let currentStageIdx = 0;
+        let isBreathing = false;
+        let currentSentence = "";
+        let pacingInterval = null;
+        let pacingSpeedMs = 950;
+        let sessionStars = 0;
+        let sessionDiamonds = 0;
+
+        function startDailySession() {
+            initAudio();
+            playClickSound();
+            currentStageIdx = 0;
+            sessionStars = 0;
+            sessionDiamonds = 0;
+
+            document.getElementById('screen-map').classList.add('hidden');
+            document.getElementById('screen-day-complete').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-stage').classList.remove('hidden');
+
+            loadStage(0);
+        }
+
+        function loadStage(idx) {
+            const template = stageTemplates[idx];
+            clearInterval(pacingInterval);
+
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-stage').classList.remove('hidden');
+
+            document.getElementById('stage-icon').textContent = template.icon;
+            document.getElementById('stage-badge').textContent = `اليوم ${progressData.currentDay} • المرحلة ${idx + 1} من 3`;
+            document.getElementById('stage-title').textContent = template.title;
+
+            const dots = document.getElementById('stage-dots').children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i < idx) dots[i].className = "w-3.5 h-3.5 rounded-full bg-emerald-400";
+                else if (i === idx) dots[i].className = "w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-cyan-400/30";
+                else dots[i].className = "w-3.5 h-3.5 rounded-full bg-slate-700";
+            }
+
+            document.getElementById('step-breathing').classList.remove('hidden');
+            document.getElementById('step-speaking').classList.add('hidden');
+            document.getElementById('pacing-box').classList.add('hidden');
+
+            renderAvatarIntoSlot('breath-hero-slot', 'normal');
+            renderAvatarIntoSlot('speaking-hero-slot', 'laughing');
+            renderAvatarIntoSlot('complete-hero-slot', 'laughing');
+
+            const orb = document.getElementById('breath-orb');
+            orb.className = `breath-orb w-28 h-28 rounded-full flex flex-col items-center justify-center shadow-2xl ${template.orbTheme}`;
+            orb.style.transform = 'scale(1)';
+            document.getElementById('orb-emoji').textContent = template.orbEmoji;
+            document.getElementById('orb-percent').textContent = '0%';
+
+            document.getElementById('breath-story').textContent = template.story;
+            document.getElementById('breath-instruction').textContent = 'اضغط الزر بالأسفل لبدء شحن الطاقة';
+            document.getElementById('breath-instruction').className = 'text-2xl sm:text-3xl font-black text-cyan-400';
+            document.getElementById('breath-sub').textContent = 'تنفس بهدوء وبدون استعجال';
+
+            const btnBreath = document.getElementById('btn-start-breath');
+            btnBreath.disabled = false;
+            btnBreath.classList.remove('opacity-50', 'cursor-not-allowed');
+            btnBreath.textContent = 'اشحن الطاقة الآن 🔋';
+        }
+
+        function runBreathingCycle() {
+            if (isBreathing) return;
+            isBreathing = true;
+            playClickSound();
+
+            const btnBreath = document.getElementById('btn-start-breath');
+            btnBreath.disabled = true;
+            btnBreath.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const orb = document.getElementById('breath-orb');
+            const inst = document.getElementById('breath-instruction');
+            const sub = document.getElementById('breath-sub');
+            const percentText = document.getElementById('orb-percent');
+
+            inst.textContent = "خذ نفس عميق من الأنف... (شهيق) 🌬️";
+            inst.className = "text-2xl sm:text-3xl font-black text-emerald-400";
+            sub.textContent = "شاهد الدائرة تكبر وتشحن الطاقة بهدوء";
+            playBreathSound('inhale', 3.5);
+
+            let progress = 0;
+            const inhaleInterval = setInterval(() => {
+                progress += 2;
+                if (progress <= 70) {
+                    percentText.textContent = `${progress}%`;
+                    const scale = 1 + (progress / 70) * 0.55;
+                    orb.style.transform = `scale(${scale})`;
+                }
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(inhaleInterval);
+
+                inst.textContent = "اثبت شوي... ممتاز يا بطل ✨";
+                inst.className = "text-2xl sm:text-3xl font-black text-amber-400";
+                sub.textContent = "حافظ على هدوئك";
+                renderAvatarIntoSlot('breath-hero-slot', 'silly');
+                playBreathSound('hold', 1.5);
+
+                setTimeout(() => {
+                    inst.textContent = "طلّع النفس براحة... (زفير) 😌";
+                    inst.className = "text-2xl sm:text-3xl font-black text-cyan-400";
+                    sub.textContent = "اكتمل شحن الطاقة 100%!";
+                    playBreathSound('exhale', 3.0);
+
+                    let exhaleStep = 0;
+                    const exhaleInterval = setInterval(() => {
+                        exhaleStep += 1;
+                        const currentPct = Math.min(100, 70 + exhaleStep);
+                        percentText.textContent = `${currentPct}%`;
+                        const scale = 1.55 - (exhaleStep / 30) * 0.45;
+                        orb.style.transform = `scale(${scale})`;
+                    }, 100);
+
+                    setTimeout(() => {
+                        clearInterval(exhaleInterval);
+                        percentText.textContent = "100% ⚡";
+                        isBreathing = false;
+                        playFanfare();
+                        showSpeakingStep();
+                    }, 3000);
+
+                }, 1500);
+
+            }, 3500);
+        }
+
+        function showSpeakingStep() {
+            document.getElementById('step-breathing').classList.add('hidden');
+            document.getElementById('step-speaking').classList.remove('hidden');
+
+            const template = stageTemplates[currentStageIdx];
+            const setIndex = (progressData.currentDay + currentStageIdx) % template.choiceSets.length;
+            const choices = template.choiceSets[setIndex];
+
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = "choice-btn game-btn bg-slate-800 hover:bg-slate-750 border-2 border-slate-600 rounded-2xl p-5 flex flex-col items-center justify-center gap-2 text-center cursor-pointer";
+                btn.innerHTML = `
+                    <span class="text-4xl">${choice.icon}</span>
+                    <span class="font-extrabold text-white text-base sm:text-lg">${choice.label}</span>
+                `;
+                btn.onclick = () => selectChoice(choice, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectChoice(choice, btnElement) {
+            playClickSound();
+            document.querySelectorAll('.choice-btn').forEach(b => {
+                b.classList.remove('border-cyan-400', 'bg-cyan-950/40');
+                b.classList.add('border-slate-600', 'bg-slate-800');
+            });
+            btnElement.classList.remove('border-slate-600', 'bg-slate-800');
+            btnElement.classList.add('border-cyan-400', 'bg-cyan-950/40');
+
+            currentSentence = choice.sentence;
+            document.getElementById('pacing-box').classList.remove('hidden');
+            startWordPacing(currentSentence);
+        }
+
+        function setPacingSpeed(ms) {
+            playClickSound();
+            pacingSpeedMs = ms;
+            const slowBtn = document.getElementById('speed-slow');
+            const medBtn = document.getElementById('speed-med');
+
+            if (ms === 950) {
+                slowBtn.className = "px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-black cursor-pointer";
+                medBtn.className = "px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 font-bold cursor-pointer";
+            } else {
+                medBtn.className = "px-3 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-black cursor-pointer";
+                slowBtn.className = "px-3 py-1.5 rounded-lg bg-slate-700 text-slate-300 font-bold cursor-pointer";
+            }
+
+            if (currentSentence) startWordPacing(currentSentence);
+        }
+
+        function replayPacing() {
+            playClickSound();
+            if (currentSentence) startWordPacing(currentSentence);
+        }
+
+        function startWordPacing(sentence) {
+            clearInterval(pacingInterval);
+            const display = document.getElementById('words-display');
+            display.innerHTML = '';
+
+            const words = sentence.split(' ');
+            const spans = words.map(word => {
+                const span = document.createElement('span');
+                span.textContent = word;
+                span.className = 'word-token';
+                display.appendChild(span);
+                return span;
+            });
+
+            let wordIdx = 0;
+            setTimeout(() => {
+                if (spans.length === 0) return;
+                highlightWord(spans, 0);
+
+                pacingInterval = setInterval(() => {
+                    wordIdx++;
+                    if (wordIdx < spans.length) {
+                        highlightWord(spans, wordIdx);
+                    } else {
+                        clearInterval(pacingInterval);
+                        spans.forEach(s => {
+                            s.classList.remove('active');
+                            s.classList.add('spoken');
+                        });
+                    }
+                }, pacingSpeedMs);
+            }, 350);
+        }
+
+        function highlightWord(spans, activeIndex) {
+            playWordTick();
+            spans.forEach((s, idx) => {
+                s.classList.remove('active');
+                if (idx < activeIndex) s.classList.add('spoken');
+                else if (idx === activeIndex) {
+                    s.classList.remove('spoken');
+                    s.classList.add('active');
+                }
+            });
+        }
+
+        /* =========================================================
+           7. نظام الألعاب المصغرة المطوّرة (مكافأة 20 ثانية)
+        ========================================================= */
+        let mgAnimFrame = null;
+        let mgTimerInterval = null;
+        let mgTimeLeft = 20;
+        let mgCurrentScore = 0;
+        let keysPressed = {};
+
+        window.addEventListener('keydown', e => { keysPressed[e.code] = true; });
+        window.addEventListener('keyup', e => { keysPressed[e.code] = false; });
+
+        function openRewardMiniGame() {
+            clearInterval(pacingInterval);
+            playFanfare();
+            triggerConfetti();
+
+            const template = stageTemplates[currentStageIdx];
+            document.getElementById('screen-stage').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.remove('hidden');
+
+            document.getElementById('mg-icon').textContent = template.mgIcon;
+            document.getElementById('mg-title').textContent = template.mgTitle;
+            document.getElementById('mg-hint').textContent = template.mgHint;
+            document.getElementById('mg-combo-badge').classList.add('hidden');
+
+            mgTimeLeft = 20;
+            mgCurrentScore = 0;
+            document.getElementById('mg-score').textContent = mgCurrentScore;
+            document.getElementById('mg-timer').textContent = mgTimeLeft;
+
+            const canvas = document.getElementById('mini-game-canvas');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            canvas.onpointerdown = null;
+            canvas.onpointermove = null;
+
+            clearInterval(mgTimerInterval);
+            mgTimerInterval = setInterval(() => {
+                mgTimeLeft--;
+                document.getElementById('mg-timer').textContent = mgTimeLeft;
+                if (mgTimeLeft <= 0) {
+                    finishMiniGameAndAdvance();
+                }
+            }, 1000);
+
+            if (template.id === 'rocket') startUpgradedRocketLeague(canvas);
+            else if (template.id === 'minecraft') startUpgradedMinecraftGame(canvas);
+            else if (template.id === 'roblox') startUpgradedRobloxObby(canvas);
+        }
+
+        function addMiniGamePoint(pts = 1) {
+            mgCurrentScore += pts;
+            document.getElementById('mg-score').textContent = mgCurrentScore;
+        }
+
+        function finishMiniGameAndAdvance() {
+            clearInterval(mgTimerInterval);
+            cancelAnimationFrame(mgAnimFrame);
+
+            // مكافآت المرحلة + نقاط اللعبة المصغرة
+            const bonusDiamonds = 10 + mgCurrentScore;
+            sessionStars += 1;
+            sessionDiamonds += bonusDiamonds;
+            progressData.stars += 1;
+            progressData.diamonds += bonusDiamonds;
+            saveProgress();
+
+            document.getElementById('stars-count').textContent = progressData.stars;
+            document.getElementById('diamonds-count').textContent = progressData.diamonds;
+
+            playFanfare();
+            triggerConfetti();
+
+            if (currentStageIdx + 1 < stageTemplates.length) {
+                currentStageIdx++;
+                loadStage(currentStageIdx);
+            } else {
+                finishDaySession();
+            }
+        }
+
+        /* --- اللعبة 1 المطورة: روكيت ليق تيربو (سحب مباشر للسيارة + حارس متحرك + شرار تيربو) --- */
+        function startUpgradedRocketLeague(canvas) {
+            const ctx = canvas.getContext('2d');
+            const controls = document.getElementById('touch-controls');
+            controls.innerHTML = `
+                <button id="btn-rl-right" class="game-btn bg-cyan-600 active:bg-cyan-500 text-white font-black text-lg px-6 py-3 rounded-2xl border-cyan-800 cursor-pointer">يمين ➡️</button>
+                <button id="btn-rl-boost" class="game-btn bg-amber-500 active:bg-amber-400 text-slate-950 font-black text-lg px-7 py-3 rounded-2xl border-amber-700 cursor-pointer">تيربو خارق 🔥</button>
+                <button id="btn-rl-left" class="game-btn bg-cyan-600 active:bg-cyan-500 text-white font-black text-lg px-6 py-3 rounded-2xl border-cyan-800 cursor-pointer">⬅️ يسار</button>
+            `;
+
+            let moveLeft = false, moveRight = false, boost = false;
+            const bindBtn = (id, setter) => {
+                const el = document.getElementById(id);
+                el.addEventListener('pointerdown', e => { e.preventDefault(); setter(true); });
+                el.addEventListener('pointerup', e => { e.preventDefault(); setter(false); });
+                el.addEventListener('pointerleave', () => setter(false));
+            };
+            bindBtn('btn-rl-left', v => moveLeft = v);
+            bindBtn('btn-rl-right', v => moveRight = v);
+            bindBtn('btn-rl-boost', v => boost = v);
+
+            const car = { x: canvas.width / 2 - 42, y: canvas.height - 46, w: 84, h: 26, speed: 7.5 };
+            const goal = { x: canvas.width / 2 - 80, y: 0, w: 160, h: 18 };
+            const keeper = { x: canvas.width / 2 - 22, y: 26, w: 44, h: 10, vx: 2.3 };
+            const ball = { x: canvas.width / 2, y: canvas.height / 2, r: 17, vx: 3.2, vy: -3.5 };
+            const trail = [];
+
+            // دعم السحب المباشر بالإصبع على شاشة الآيباد
+            canvas.onpointermove = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const touchX = e.clientX - rect.left;
+                car.x = Math.max(5, Math.min(canvas.width - car.w - 5, touchX - car.w / 2));
+            };
+            canvas.onpointerdown = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const touchX = e.clientX - rect.left;
+                car.x = Math.max(5, Math.min(canvas.width - car.w - 5, touchX - car.w / 2));
+                boost = true;
+                setTimeout(() => boost = false, 250);
+            };
+
+            function resetBall() {
+                ball.x = canvas.width / 2;
+                ball.y = canvas.height / 2 + 20;
+                ball.vx = (Math.random() > 0.5 ? 1 : -1) * (2.8 + Math.random() * 2);
+                ball.vy = -3.6;
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // خطوط ملعب النيون
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.22)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height / 2);
+                ctx.lineTo(canvas.width, canvas.height / 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2, 52, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // المرمى العلوي المتوهج
+                ctx.fillStyle = '#10b981';
+                ctx.shadowColor = '#10b981';
+                ctx.shadowBlur = 18;
+                ctx.fillRect(goal.x, goal.y, goal.w, goal.h);
+                ctx.shadowBlur = 0;
+
+                // درع الحارس المتحرك
+                keeper.x += keeper.vx;
+                if (keeper.x < goal.x || keeper.x + keeper.w > goal.x + goal.w) keeper.vx *= -1;
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.roundRect(keeper.x, keeper.y, keeper.w, keeper.h, 5);
+                ctx.fill();
+
+                // حركة السيارة
+                const isBoosting = boost || keysPressed['Space'] || keysPressed['ArrowUp'];
+                const curSpeed = isBoosting ? car.speed * 1.65 : car.speed;
+                if (moveLeft || keysPressed['ArrowLeft']) car.x -= curSpeed;
+                if (moveRight || keysPressed['ArrowRight']) car.x += curSpeed;
+                car.x = Math.max(5, Math.min(canvas.width - car.w - 5, car.x));
+
+                // شرار التيربو
+                if (isBoosting) {
+                    trail.push({ x: car.x + car.w / 2, y: car.y + car.h, r: 9, alpha: 1 });
+                }
+                trail.forEach((t, i) => {
+                    t.y += 2.5;
+                    t.alpha -= 0.08;
+                    if (t.alpha <= 0) trail.splice(i, 1);
+                    else {
+                        ctx.globalAlpha = t.alpha;
+                        ctx.fillStyle = '#f59e0b';
+                        ctx.beginPath();
+                        ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                ctx.globalAlpha = 1;
+
+                // رسم سيارة الصاروخ
+                ctx.fillStyle = isBoosting ? '#38bdf8' : '#06b6d4';
+                ctx.beginPath();
+                ctx.roundRect(car.x, car.y, car.w, car.h, 9);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(car.x + 18, car.y + 5, car.w - 36, 10);
+
+                // حركة الكرة
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+
+                if (ball.x - ball.r < 0 || ball.x + ball.r > canvas.width) ball.vx *= -1;
+                if (ball.y + ball.r > canvas.height) ball.vy = -Math.abs(ball.vy);
+
+                // ارتداد الكرة من درع الحارس
+                if (ball.vy < 0 && ball.y - ball.r <= keeper.y + keeper.h && ball.y + ball.r >= keeper.y &&
+                    ball.x >= keeper.x && ball.x <= keeper.x + keeper.w) {
+                    ball.vy = Math.abs(ball.vy);
+                    playTone(300, 200, 0.1, 'square', 0.1);
+                }
+
+                // تسجيل هدف
+                if (ball.y - ball.r <= goal.h && ball.x >= goal.x && ball.x <= goal.x + goal.w) {
+                    addMiniGamePoint(3);
+                    playFanfare();
+                    triggerConfetti();
+                    resetBall();
+                } else if (ball.y - ball.r < 0) {
+                    ball.vy = Math.abs(ball.vy);
+                }
+
+                // تسديد الكرة بالسيارة
+                if (ball.y + ball.r >= car.y && ball.y - ball.r <= car.y + car.h &&
+                    ball.x >= car.x - 10 && ball.x <= car.x + car.w + 10) {
+                    ball.vy = -(isBoosting ? 7.5 : 5.8);
+                    const hitOffset = (ball.x - (car.x + car.w / 2)) / (car.w / 2);
+                    ball.vx = hitOffset * 6.5;
+                    playJumpSound();
+                }
+
+                // رسم الكرة المتوهجة
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 3.5;
+                ctx.stroke();
+
+                mgAnimFrame = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* --- اللعبة 2 المطورة: تعدين ماينكرافت (كومبو + معول متأرجح + تجنب TNT) --- */
+        function startUpgradedMinecraftGame(canvas) {
+            const ctx = canvas.getContext('2d');
+            document.getElementById('touch-controls').innerHTML = `
+                <span class="text-emerald-400 font-bold text-sm">⛏️ اجمع الألماس 💎 والزمرد 💚 وابتعد عن الـ TNT 🧨!</span>
+            `;
+
+            const cols = 5, rows = 3;
+            const blocks = [];
+            const particles = [];
+            let combo = 0;
+            let pickaxeAnim = { active: false, x: 0, y: 0, timer: 0 };
+
+            const blockTypes = [
+                { name: 'diamond', color: '#0891b2', border: '#67e8f9', pts: 3, emoji: '💎', weight: 3 },
+                { name: 'emerald', color: '#059669', border: '#6ee7b7', pts: 2, emoji: '💚', weight: 3 },
+                { name: 'gold', color: '#d97706', border: '#fde04d', pts: 2, emoji: '🪙', weight: 3 },
+                { name: 'stone', color: '#334155', border: '#94a3b8', pts: 1, emoji: '🪨', weight: 2 },
+                { name: 'tnt', color: '#b91c1c', border: '#fca5a5', pts: -2, emoji: '🧨', weight: 1 }
+            ];
+
+            function pickRandomType() {
+                const pool = [];
+                blockTypes.forEach(t => { for (let i = 0; i < t.weight; i++) pool.push(t); });
+                return pool[Math.floor(Math.random() * pool.length)];
+            }
+
+            function spawnBlock(c, r) {
+                return { c, r, type: pickRandomType(), spawnScale: 0.2 };
+            }
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    blocks.push(spawnBlock(c, r));
+                }
+            }
+
+            canvas.onpointerdown = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const clickY = e.clientY - rect.top;
+
+                pickaxeAnim = { active: true, x: clickX, y: clickY, timer: 8 };
+
+                const pad = 12;
+                const bw = (canvas.width - pad * (cols + 1)) / cols;
+                const bh = (canvas.height - pad * (rows + 1)) / rows;
+
+                blocks.forEach((b, idx) => {
+                    const bx = pad + b.c * (bw + pad);
+                    const by = pad + b.r * (bh + pad);
+                    if (clickX >= bx && clickX <= bx + bw && clickY >= by && clickY <= by + bh) {
+                        const comboBadge = document.getElementById('mg-combo-badge');
+                        if (b.type.name === 'tnt') {
+                            combo = 0;
+                            comboBadge.classList.add('hidden');
+                            addMiniGamePoint(-2);
+                            playTone(120, 50, 0.35, 'sawtooth', 0.22);
+                        } else {
+                            combo++;
+                            const mult = combo >= 4 ? 2 : 1;
+                            if (mult > 1) {
+                                comboBadge.classList.remove('hidden');
+                                comboBadge.textContent = `كومبو x2 🔥`;
+                            }
+                            addMiniGamePoint(b.type.pts * mult);
+                            playBreakSound();
+                        }
+
+                        for (let i = 0; i < 12; i++) {
+                            particles.push({
+                                x: bx + bw / 2,
+                                y: by + bh / 2,
+                                vx: (Math.random() - 0.5) * 12,
+                                vy: (Math.random() - 0.5) * 12,
+                                color: b.type.border,
+                                life: 1
+                            });
+                        }
+                        blocks[idx] = spawnBlock(b.c, b.r);
+                    }
+                });
+            };
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const pad = 12;
+                const bw = (canvas.width - pad * (cols + 1)) / cols;
+                const bh = (canvas.height - pad * (rows + 1)) / rows;
+
+                blocks.forEach(b => {
+                    if (b.spawnScale < 1) b.spawnScale = Math.min(1, b.spawnScale + 0.12);
+                    const bx = pad + b.c * (bw + pad);
+                    const by = pad + b.r * (bh + pad);
+
+                    ctx.save();
+                    ctx.translate(bx + bw / 2, by + bh / 2);
+                    ctx.scale(b.spawnScale, b.spawnScale);
+
+                    ctx.fillStyle = b.type.color;
+                    ctx.beginPath();
+                    ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 12);
+                    ctx.fill();
+                    ctx.strokeStyle = b.type.border;
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+
+                    ctx.font = '30px Cairo';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(b.type.emoji, 0, 2);
+                    ctx.restore();
+                });
+
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 0.05;
+                    if (p.life <= 0) particles.splice(i, 1);
+                    else {
+                        ctx.globalAlpha = p.life;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x, p.y, 8, 8);
+                    }
+                });
+                ctx.globalAlpha = 1;
+
+                // رسم ضربة المعول
+                if (pickaxeAnim.active && pickaxeAnim.timer > 0) {
+                    ctx.save();
+                    ctx.translate(pickaxeAnim.x, pickaxeAnim.y);
+                    ctx.rotate(-0.4 + (8 - pickaxeAnim.timer) * 0.15);
+                    ctx.font = '34px Cairo';
+                    ctx.fillText('⛏️', -15, 0);
+                    ctx.restore();
+                    pickaxeAnim.timer--;
+                }
+
+                mgAnimFrame = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* --- اللعبة 3 المطورة: باركور روبلوكس (قفزة مزدوجة + منصات متحركة + تيجان ونجوم) --- */
+        function startUpgradedRobloxObby(canvas) {
+            const ctx = canvas.getContext('2d');
+            const controls = document.getElementById('touch-controls');
+            controls.innerHTML = `
+                <button id="btn-rb-right" class="game-btn bg-pink-600 text-white font-black text-lg px-6 py-3 rounded-2xl border-pink-800 cursor-pointer">يمين ➡️</button>
+                <button id="btn-rb-jump" class="game-btn bg-amber-400 text-slate-950 font-black text-xl px-8 py-3 rounded-2xl border-amber-600 cursor-pointer">اقفز مرتين ⬆️</button>
+                <button id="btn-rb-left" class="game-btn bg-pink-600 text-white font-black text-lg px-6 py-3 rounded-2xl border-pink-800 cursor-pointer">⬅️ يسار</button>
+            `;
+
+            let moveL = false, moveR = false;
+            const player = { x: 60, y: canvas.height - 65, w: 30, h: 36, vx: 0, vy: 0, jumpsLeft: 2 };
+
+            function doJump() {
+                if (player.jumpsLeft > 0) {
+                    player.vy = -11.2;
+                    player.jumpsLeft--;
+                    playJumpSound();
+                }
+            }
+
+            const bindBtn = (id, fnDown, fnUp) => {
+                const el = document.getElementById(id);
+                el.addEventListener('pointerdown', e => { e.preventDefault(); fnDown(); });
+                if (fnUp) {
+                    el.addEventListener('pointerup', e => { e.preventDefault(); fnUp(); });
+                    el.addEventListener('pointerleave', fnUp);
+                }
+            };
+            bindBtn('btn-rb-left', () => moveL = true, () => moveL = false);
+            bindBtn('btn-rb-right', () => moveR = true, () => moveR = false);
+            bindBtn('btn-rb-jump', doJump);
+
+            canvas.onpointerdown = () => doJump();
+
+            const platforms = [
+                { x: 0, y: canvas.height - 22, w: canvas.width, h: 22, color: '#334155', vx: 0 },
+                { x: canvas.width * 0.12, y: canvas.height - 95, w: 120, h: 15, color: '#ec4899', vx: 1.4 },
+                { x: canvas.width * 0.55, y: canvas.height - 155, w: 130, h: 15, color: '#06b6d4', vx: -1.6 },
+                { x: canvas.width * 0.28, y: canvas.height - 220, w: 120, h: 15, color: '#10b981', vx: 1.8 }
+            ];
+
+            let collectible = { x: canvas.width * 0.6, y: canvas.height - 190, isCrown: false };
+            function relocateCollectible() {
+                const p = platforms[1 + Math.floor(Math.random() * (platforms.length - 1))];
+                collectible.x = p.x + p.w / 2;
+                collectible.y = p.y - 26;
+                collectible.isCrown = Math.random() > 0.65;
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (keysPressed['Space'] || keysPressed['ArrowUp']) {
+                    doJump();
+                    keysPressed['Space'] = false;
+                    keysPressed['ArrowUp'] = false;
+                }
+
+                player.vx = 0;
+                if (moveL || keysPressed['ArrowLeft']) player.vx = -5.5;
+                if (moveR || keysPressed['ArrowRight']) player.vx = 5.5;
+
+                player.vy += 0.52;
+                player.x += player.vx;
+                player.y += player.vy;
+                player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+
+                platforms.forEach(p => {
+                    if (p.vx !== 0) {
+                        p.x += p.vx;
+                        if (p.x < 10 || p.x + p.w > canvas.width - 10) p.vx *= -1;
+                    }
+
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.roundRect(p.x, p.y, p.w, p.h, 7);
+                    ctx.fill();
+
+                    if (player.vy >= 0 &&
+                        player.x + player.w > p.x && player.x < p.x + p.w &&
+                        player.y + player.h >= p.y && player.y + player.h <= p.y + p.h + 14) {
+                        player.y = p.y - player.h;
+                        player.vy = 0;
+                        player.jumpsLeft = 2;
+                        player.x += p.vx;
+                    }
+                });
+
+                // رسم النجمة أو التاج
+                ctx.font = '30px Cairo';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(collectible.isCrown ? '👑' : '⭐', collectible.x, collectible.y);
+
+                const dx = (player.x + player.w / 2) - collectible.x;
+                const dy = (player.y + player.h / 2) - collectible.y;
+                if (Math.hypot(dx, dy) < 36) {
+                    addMiniGamePoint(collectible.isCrown ? 4 : 2);
+                    playFanfare();
+                    relocateCollectible();
+                }
+
+                // رسم شخصية البطل
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.roundRect(player.x, player.y + 12, player.w, player.h - 12, 4);
+                ctx.fill();
+                ctx.fillStyle = '#fde047';
+                ctx.beginPath();
+                ctx.roundRect(player.x + 4, player.y, player.w - 8, 13, 4);
+                ctx.fill();
+
+                mgAnimFrame = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        /* =========================================================
+           8. إتمام اليوم وحفظ النتيجة والتقدم خطوة في المسار
+        ========================================================= */
+        function finishDaySession() {
+            const finishedDay = progressData.currentDay;
+
+            if (!progressData.completedDays.includes(finishedDay)) {
+                progressData.completedDays.push(finishedDay);
+            }
+
+            const milestone = MILESTONES[finishedDay];
+            const milestoneBanner = document.getElementById('milestone-banner');
+            if (milestone) {
+                sessionDiamonds += 25;
+                progressData.diamonds += 25;
+                milestoneBanner.classList.remove('hidden');
+                milestoneBanner.textContent = `🎁 مكافأة ${milestone.label} (${milestone.icon}) +25 ألماسة إضافية!`;
+            } else {
+                milestoneBanner.classList.add('hidden');
+            }
+
+            if (progressData.currentDay < 30) {
+                progressData.currentDay += 1;
+            }
+
+            saveProgress();
+            document.getElementById('stars-count').textContent = progressData.stars;
+            document.getElementById('diamonds-count').textContent = progressData.diamonds;
+
+            document.getElementById('screen-stage').classList.add('hidden');
+            document.getElementById('screen-minigame').classList.add('hidden');
+            document.getElementById('screen-day-complete').classList.remove('hidden');
+            document.getElementById('day-complete-title').textContent = `أنهيت اليوم ${finishedDay} يا ريّون! 🎉`;
+            document.getElementById('earned-stars-today').textContent = `+${sessionStars}`;
+            document.getElementById('earned-diamonds-today').textContent = `+${sessionDiamonds}`;
+
+            triggerConfetti();
+        }
+
+        function goToMapAndAnimateStep() {
+            playClickSound();
+            showMapScreen(true);
+            triggerConfetti();
+        }
+
+        function openResetConfirm() {
+            playClickSound();
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm() {
+            playClickSound();
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetProgress() {
+            playClickSound();
+            progressData = {
+                currentDay: 1,
+                completedDays: [],
+                stars: 0,
+                diamonds: 0,
+                realFaceDataUrl: progressData.realFaceDataUrl // نحتفظ بصورة وجه ريّون
+            };
+            saveProgress();
+            closeResetConfirm();
+            showMapScreen(false);
+        }
+
+        /* =========================================================
+           9. مؤثر الاحتفالات البصرية (Confetti)
+        ========================================================= */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
+            for (let i = 0; i < 85; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.7) * 16,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) {
+                    particles.splice(index, 1);
+                } else {
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                }
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateConfetti);
+        }
+
+        window.onload = function () {
+            generateAppIconAndManifest();
+            loadProgress();
+            refreshAllAvatars();
+            animateConfetti();
+        };
+    </script>
+</body>
+</html>
