@@ -10,7 +10,6 @@
     <meta name="apple-mobile-web-app-title" content="رحلة ريّون">
     <meta name="theme-color" content="#090d1a">
 
-    <!-- أيقونة التطبيق المدمجة تلقائياً بدون ملفات خارجية -->
     <link id="app-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
     <link id="app-favicon-link" rel="icon" type="image/png" href="">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -473,45 +472,91 @@
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
         }
 
+        /* حركة التنفس التفاعلية قبل كل جملة */
+        .breath-sentence-box {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1.5px solid rgba(16, 185, 129, 0.45);
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .breath-sentence-box.active {
+            display: flex;
+        }
+
+        .breath-visual-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .breath-orb {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: transform 1.6s ease-in-out, box-shadow 1.6s ease-in-out;
+        }
+
+        .breath-orb.inhale {
+            transform: scale(1.32);
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.8);
+        }
+
+        .breath-orb.exhale {
+            transform: scale(0.92);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
+        }
+
         .story-text {
             font-size: 1.35rem;
-            line-height: 2.1;
+            line-height: 2.15;
             color: #f8fafc;
             background: rgba(15, 23, 42, 0.75);
             padding: 20px;
             border-radius: 18px;
             border: 1px solid rgba(255,255,255,0.08);
-            margin: 16px 0;
-            min-height: 150px;
+            margin: 14px 0;
+            min-height: 155px;
         }
 
-        .word-span {
-            opacity: 0.25;
-            transition: opacity 0.25s, color 0.25s;
-            display: inline-block;
-            margin-left: 4px;
+        .sentence-block {
+            display: inline;
+            padding: 3px 6px;
+            border-radius: 10px;
+            transition: background 0.25s, opacity 0.25s;
         }
 
-        .word-span.revealed {
+        .sentence-block.upcoming {
+            opacity: 0.35;
+        }
+
+        .sentence-block.breathing-next {
+            opacity: 0.7;
+            background: rgba(16, 185, 129, 0.16);
+            border-bottom: 2px dashed #34d399;
+        }
+
+        .sentence-block.reading-now {
+            opacity: 1;
+            background: rgba(56, 189, 248, 0.18);
+            color: #fef08a;
+        }
+
+        .sentence-block.done {
             opacity: 1;
             color: #f8fafc;
-        }
-
-        .word-span.active-word {
-            opacity: 1;
-            color: #fbbf24;
-            transform: scale(1.04);
-        }
-
-        .breath-banner {
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            border-radius: 16px;
-            padding: 12px 16px;
-            margin-bottom: 14px;
-            font-size: 0.98rem;
-            color: #a7f3d0;
-            font-weight: 700;
         }
 
         .game-stage-card {
@@ -641,7 +686,7 @@
     </div>
 
     <div style="padding-top: 10px;">
-        <div style="font-size: 0.9rem; color: #cbd5e1;">⏱️ سرعة تمرير النص المقروء:</div>
+        <div style="font-size: 0.9rem; color: #cbd5e1;">⏱️ سرعة قراءة الجمل:</div>
         <div class="speed-selector">
             <button class="speed-chip" id="speed-slow" onclick="setReadSpeed('slow')">🐢 هادئ</button>
             <button class="speed-chip active" id="speed-medium" onclick="setReadSpeed('medium')">🚀 متوسط</button>
@@ -678,23 +723,35 @@
     <div id="roadmap-container"></div>
 </main>
 
-<!-- شاشة القراءة والتدريب -->
+<!-- شاشة القراءة والتدريب مع حركة التنفس قبل كل جملة -->
 <section class="screen-overlay" id="reading-screen">
     <div class="overlay-top">
         <button class="btn-back" onclick="goHome()">🏠 الرئيسية</button>
         <div style="font-weight: 900; color: var(--accent-gold);" id="reading-day-badge">اليوم 1 • الفقرة 1 من 3</div>
-        <button class="btn-secondary" onclick="speakCurrentStory()">🔊 اقرأ النص</button>
+        <button class="btn-secondary" onclick="speakCurrentSentence()">🔊 اسمع الجملة</button>
     </div>
 
     <div class="reading-box">
-        <div class="breath-banner" id="breath-tip">
-            🌬️ خُذْ نَفَسًا هَادِئًا قَبْلَ البَدْءِ، وَاقْرَأْ بِرَوِيَّةٍ وَثِقَةٍ يَا بَطَلُ!
+        <div class="breath-sentence-box active" id="breath-box">
+            <div class="breath-visual-wrap">
+                <div class="breath-orb inhale" id="breath-orb">🌬️</div>
+                <div>
+                    <div style="font-weight: 900; color: #6ee7b7; font-size: 1.05rem;" id="breath-phase-label">
+                        خُذْ نَفَسًا هَادِئًا قَبْلَ الجُمْلَةِ...
+                    </div>
+                    <div style="font-size: 0.9rem; color: #d1fae5;" id="breath-sub-label">
+                        شَهِيقٌ هَادِئٌ ثُمَّ زَفِيرٌ مُطْمَئِنٌّ قَبْلَ الكَلَامِ
+                    </div>
+                </div>
+            </div>
+            <button class="btn-secondary" onclick="startSentenceNow()">أخذت نفس • ابدأ الجملة ▶️</button>
         </div>
+
         <h3 id="story-title" style="margin: 0 0 8px 0; color: var(--accent-blue); font-size: 1.3rem;"></h3>
         <div class="story-text" id="story-container"></div>
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center;">
-            <button class="btn-secondary" onclick="replayStoryReveal()">🔄 إعادة تمرير النص</button>
+            <button class="btn-secondary" onclick="replayParagraphFromStart()">🔄 إعادة الفقرة من البداية</button>
             <button class="btn-primary" id="btn-finish-reading" onclick="finishReadingStep()">أنهيت القراءة • انطلق للّعب 🎮</button>
         </div>
     </div>
@@ -734,21 +791,18 @@
 </div>
 
 <script>
-    // بناء أيقونة التطبيق ورياكشنات الوجه مدمجة في الذاكرة (Data URL) بدون ملفات خارجية
     function buildFaceDataUrl(expression) {
         const c = document.createElement("canvas");
         c.width = 240;
         c.height = 240;
         const ctx = c.getContext("2d");
 
-        // خلفية هادئة بأجواء الألعاب
         const bgGrad = ctx.createLinearGradient(0, 0, 0, 240);
         bgGrad.addColorStop(0, "#1d4ed8");
         bgGrad.addColorStop(1, "#0f172a");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 240, 240);
 
-        // عناصر هادئة حول الوجه (مربعات ماينكرافت + نجمة + صاروخ صغير)
         ctx.fillStyle = "#22c55e";
         ctx.fillRect(18, 28, 26, 26);
         ctx.fillStyle = "#fbbf24";
@@ -760,7 +814,6 @@
         ctx.arc(202, 185, 11, 0, Math.PI * 2);
         ctx.fill();
 
-        // هودي أزرق بنقشة بكسل
         ctx.fillStyle = "#0284c7";
         ctx.beginPath();
         ctx.roundRect(44, 165, 152, 80, 26);
@@ -769,14 +822,12 @@
         ctx.fillRect(54, 178, 16, 16);
         ctx.fillRect(70, 194, 16, 16);
 
-        // الرقبة والوجه
         ctx.fillStyle = "#e0a97d";
         ctx.fillRect(102, 146, 36, 26);
         ctx.beginPath();
         ctx.ellipse(120, 115, 48, 55, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // شعر كيرلي بني كثيف
         ctx.fillStyle = "#6b4423";
         const curls = [
             [80, 72, 22], [104, 62, 24], [132, 62, 24], [158, 72, 22],
@@ -788,12 +839,10 @@
             ctx.fill();
         });
 
-        // العيون والحواجب حسب الرياكشن
         ctx.strokeStyle = "#451a03";
         ctx.lineWidth = 3;
 
         if (expression === "wink-tongue") {
-            // عين يمنى مفتوحة ويسرى غامزة
             ctx.fillStyle = "#ffffff";
             ctx.beginPath();
             ctx.arc(102, 114, 10, 0, Math.PI * 2);
@@ -807,7 +856,6 @@
             ctx.arc(138, 114, 8, 0.15 * Math.PI, 0.85 * Math.PI);
             ctx.stroke();
 
-            // لسان طالع بمرح
             ctx.fillStyle = "#fb7185";
             ctx.beginPath();
             ctx.roundRect(109, 134, 22, 18, 9);
@@ -844,7 +892,6 @@
             ctx.arc(120, 133, 12, 0.1 * Math.PI, 0.9 * Math.PI);
             ctx.stroke();
         } else {
-            // ضحكة سعيدة افتراضية
             ctx.fillStyle = "#3b1d0e";
             ctx.beginPath();
             ctx.arc(102, 114, 6, 0, Math.PI * 2);
@@ -904,10 +951,10 @@
         30: { title: "هدية ختم الرحلة (اليوم 30)!", prize: "🎁 مفاجأة" }
     };
 
-    const SPEED_MS = {
-        slow: 620,
-        medium: 390,
-        fast: 220
+    const SPEED_DURATION_MS = {
+        slow: 4200,
+        medium: 2800,
+        fast: 1700
     };
 
     let state = {
@@ -1020,53 +1067,46 @@
             const utter = new SpeechSynthesisUtterance(text);
             utter.lang = "ar-SA";
             utter.pitch = state.settings.cartoonVoice ? 1.38 : 1.0;
-            utter.rate = state.settings.readSpeed === "slow" ? 0.82 : (state.settings.readSpeed === "fast" ? 1.12 : 0.96);
+            utter.rate = state.settings.readSpeed === "slow" ? 0.8 : (state.settings.readSpeed === "fast" ? 1.1 : 0.94);
             window.speechSynthesis.speak(utter);
         } catch (e) {}
     }
 
     function generate30DaysData() {
         const starters = [
-            "فِي صَبَاحٍ جَمِيلٍ، فَتَحَ رَيُّونُ عَيْنَيْهِ بِابْتِسَامَةٍ هَادِئَةٍ، وَأَخَذَ نَفَسًا عَمِيقًا قَبْلَ أَنْ يَبْدَأَ لَعِبَهُ المَحْبُوبَ مَعَ أَصْدِقَائِهِ.",
-            "فِي مَلْعَبِ رُوكِيت لِيق، انْطَلَقَتْ سَيَّارَةُ رَيُّونُ الصَّارُوخِيَّةُ بِهُدُوءٍ وَتَرْكِيزٍ نَحْوَ الكُرَةِ لِتُسَجِّلَ هَدَفًا جَمِيلًا دُونَ تَسَرُّعٍ.",
-            "فِي عَالَمِ مَايْنكْرَافْت، جَمَعَ رَيُّونُ بُلُوكَاتِ الخَشَبِ وَالأَلْمَاسِ بِخُطُوَاتٍ ثَابِتَةٍ، وَضَحِكَ مَعَ سْتِيفْ عِنْدَمَا وَجَدَا كَهْفًا مَلِيئًا بِالنُّجُومِ."
+            "فِي صَبَاحٍ جَمِيلٍ، فَتَحَ رَيُّونُ عَيْنَيْهِ بِابْتِسَامَةٍ هَادِئَةٍ. أَخَذَ نَفَسًا عَمِيقًا قَبْلَ البَدْءِ. ثُمَّ انْطَلَقَ لِلَّعِبِ مَعَ أَصْدِقَائِهِ بِثِقَةٍ.",
+            "فِي مَلْعَبِ رُوكِيت لِيق، انْطَلَقَتْ سَيَّارَةُ رَيُّونُ الصَّارُوخِيَّةُ بِهُدُوءٍ. رَكَّزَ عَلَى الكُرَةِ وَتَنَفَّسَ بِرَوِيَّةٍ. ثُمَّ سَجَّلَ هَدَفًا جَمِيلًا.",
+            "فِي عَالَمِ مَايْنكْرَافْت، جَمَعَ رَيُّونُ بُلُوكَاتِ الخَشَبِ وَالأَلْمَاسِ. تَحَرَّكَ بِخُطُوَاتٍ ثَابِتَةٍ وَمُطْمَئِنَّةٍ. وَضَحِكَ مَعَ سْتِيفْ عِنْدَمَا وَجَدَا نُجُومًا لَامِعَةً."
         ];
 
         const midStories = [
-            "قَالَ صَدِيقُ رَيُّونَ فِي اللُّعْبَةِ: هَيَّا نَبْنِ بُرْجًا عَالِيًا فِي رُوبْلُوكْس! فَرَدَّ رَيُّونُ بِصَوْتٍ وَاضِحٍ وَمُطْمَئِنٍّ: أَنَا مُسْتَعِدٌّ، وَسَنَقْفِزُ عَلَى كُلِّ مَنْصَّةٍ بِثِقَةٍ وَمَرَحٍ.",
-            "أَثْنَاءَ السِّبَاقِ السَّرِيعِ، تَذَكَّرَ رَيُّونُ قَاعِدَةَ البَطَلِ: أَتَنَفَّسُ بِهُدُوءٍ، أُرَتِّبُ كَلِمَاتِي، ثُمَّ أَقُولُ مَا أُرِيدُ بِكُلِّ رَاحَةٍ وَبَسَاطَةٍ.",
-            "بَعْدَ تَسْجِيلِ الهَدَفِ الثَّانِي، رَقَصَ رَيُّونُ فَرَحًا وَقَالَ لِنَفْسِهِ: كُلَّمَا تَدَرَّبْتُ يَوْمًا جَدِيدًا، صَارَ كَلَامِي أَسْهَلَ وَأَجْمَلَ."
+            "قَالَ صَدِيقُ رَيُّونَ: هَيَّا نَبْنِ بُرْجًا عَالِيًا فِي رُوبْلُوكْس! أَخَذَ رَيُّونُ نَفَسًا هَادِئًا أَوَّلًا. ثُمَّ قَالَ بِصَوْتٍ وَاضِحٍ: أَنَا جَاهِزٌ وَسَنَقْفِزُ بِمَرَحٍ.",
+            "أَثْنَاءَ السِّبَاقِ، تَذَكَّرَ رَيُّونُ قَاعِدَةَ البَطَلِ. أَتَنَفَّسُ بِهُدُوءٍ، وَأُرَتِّبُ كَلِمَاتِي. هَكَذَا يَكُونُ كَلَامِي أَسْهَلَ وَأَجْمَلَ.",
+            "بَعْدَ تَسْجِيلِ الهَدَفِ، رَقَصَ رَيُّونُ فَرَحًا. قَالَ بِنَبْرَةٍ هَادِئَةٍ وَسَعِيدَةٍ: كُلَّمَا تَدَرَّبْتُ يَوْمًا جَدِيدًا، زَادَتْ ثِقَتِي بِنَفْسِي."
         ];
 
         const proStories = [
-            "فِي تَحَدِّي الأَبْطَالِ الكُبْرَى، وَاجَهَ رَيُّونُ مَسَارًا طَوِيلًا يَجْمَعُ بَيْنَ سُرْعَةِ السَّيَّارَاتِ وَقَفَزَاتِ المَنْصَّاتِ، فَبَدَأَ بِتَنَفُّسٍ عَمِيقٍ ثُمَّ حَكَى قِصَّتَهُ بِصَوْتٍ وَاضِحٍ وَمُتَّزِنٍ حَتَّى وَصَلَ إِلَى خَطِّ النِّهَايَةِ.",
-            "سَأَلَهُ أَخُوهُ عَنْ سِرِّ فَوْزِهِ فِي المَرَاحِلِ الصَّعْبَةِ، فَأَجَابَ رَيُّونُ بِحَمَاسٍ وَهُدُوءٍ: السِّرُّ لَيْسَ فِي العَجَلَةِ، بَلْ فِي أَنْ أَعْطِيَ نَفْسِي وَقْتًا كَافِيًا لِأَتَكَلَّمَ وَأَلْعَبَ وَأَسْتَمْتِعَ بِكُلِّ لَحْظَةٍ.",
-            "فِي نِهَايَةِ المُغَامَرَةِ، تَجَمَّعَتِ الجَوَاهِرُ وَالنُّجُومُ حَوْلَ رَيُّونَ، وَشَعَرَ بِفَخْرٍ كَبِيرٍ لِأَنَّهُ أَكْمَلَ التَّحَدِّيَ بِشَجَاعَةٍ وَابْتِسَامَةٍ لَا تُفَارِقُ وَجْهَهُ."
+            "فِي تَحَدِّي الأَبْطَالِ، وَاجَهَ رَيُّونُ مَسَارًا طَوِيلًا فِي الأَلْعَابِ. أَخَذَ نَفَسًا عَمِيقًا قَبْلَ كُلِّ جُمْلَةٍ. وَحَكَى قِصَّتَهُ بِصَوْتٍ وَاضِحٍ حَتَّى وَصَلَ لِلنِّهَايَةِ.",
+            "سَأَلَهُ أَخُوهُ عَنْ سِرِّ فَوْزِهِ فِي المَرَاحِلِ الصَّعْبَةِ. تَنَفَّسَ رَيُّونُ بِهُدُوءٍ وَأَجَابَ: السِّرُّ فِي العَجَلَةِ لَا، بَلْ فِي الهُدُوءِ وَالتَّرْكِيزِ.",
+            "فِي نِهَايَةِ المُغَامَرَةِ، تَجَمَّعَتِ الجَوَاهِرُ حَوْلَ رَيُّونَ. شَعَرَ بِفَخْرٍ كَبِيرٍ لِأَنَّهُ أَكْمَلَ التَّحَدِّيَ. وَبَقِيَتِ الابْتِسَامَةُ عَلَى وَجْهِهِ."
         ];
 
         const days = [];
         for (let d = 1; d <= 30; d++) {
-            let stageLabel = "المرحلة 1 • الانطلاق والهدوء (الأيام 1–10)";
             let pool = starters;
-            if (d > 10 && d <= 20) {
-                stageLabel = "المرحلة 2 • المغامرة والانطلاق (الأيام 11–20)";
-                pool = midStories;
-            } else if (d > 20) {
-                stageLabel = "المرحلة 3 • تحدي الأبطال (الأيام 21–30)";
-                pool = proStories;
-            }
+            if (d > 10 && d <= 20) pool = midStories;
+            else if (d > 20) pool = proStories;
 
             const paragraphs = [0, 1, 2].map((idx) => {
                 const base = pool[(d + idx) % pool.length];
                 return {
                     title: `اليوم ${d} — الفقرة ${idx + 1}`,
-                    text: `${base} (مُهِمَّةُ اليَوْمِ رَقْمُ ${d}، الجُزْءُ ${idx + 1}).`
+                    text: `${base} مُهِمَّةُ اليَوْمِ رَقْمُ ${d}.`
                 };
             });
 
             days.push({
                 day: d,
-                stageLabel,
                 gift: REWARDS_BY_DAY[d] || null,
                 paragraphs
             });
@@ -1079,8 +1119,25 @@
     let currentReactionIdx = 0;
     let activeDay = 1;
     let activeStepIdx = 0;
-    let revealTimer = null;
     let modalCallback = null;
+
+    // حالة القراءة والتنفس لكل جملة
+    let currentSentences = [];
+    let currentSentenceIdx = 0;
+    let breathPhaseTimer = null;
+    let sentenceAdvanceTimer = null;
+    let isInBreathPause = false;
+
+    function clearReadingTimers() {
+        if (breathPhaseTimer) {
+            clearTimeout(breathPhaseTimer);
+            breathPhaseTimer = null;
+        }
+        if (sentenceAdvanceTimer) {
+            clearTimeout(sentenceAdvanceTimer);
+            sentenceAdvanceTimer = null;
+        }
+    }
 
     function applyReaction(idx, dance = false) {
         currentReactionIdx = idx % AVATAR_FACES.length;
@@ -1175,7 +1232,7 @@
 
     function goHome() {
         stopGameLoop();
-        clearTimeout(revealTimer);
+        clearReadingTimers();
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         document.getElementById("reading-screen").classList.remove("active");
         document.getElementById("game-screen").classList.remove("active");
@@ -1193,7 +1250,7 @@
 
     function runCurrentStep() {
         stopGameLoop();
-        clearTimeout(revealTimer);
+        clearReadingTimers();
 
         if (activeStepIdx % 2 === 0) {
             const pIdx = Math.floor(activeStepIdx / 2);
@@ -1204,6 +1261,14 @@
         }
     }
 
+    function splitIntoSentences(text) {
+        const parts = text
+            .split(/(?<=[.!?؟])\s+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+        return parts.length ? parts : [text.trim()];
+    }
+
     function openReadingScreen(dayNum, pIdx) {
         document.getElementById("game-screen").classList.remove("active");
         document.getElementById("reading-screen").classList.add("active");
@@ -1212,55 +1277,125 @@
         document.getElementById("reading-day-badge").textContent = `اليوم ${dayNum} • الفقرة ${pIdx + 1} من 3`;
         document.getElementById("story-title").textContent = story.title;
 
-        renderAnimatedStoryText(story.text);
-        speakText(story.text);
+        setupParagraphSentences(story.text);
     }
 
-    function renderAnimatedStoryText(fullText) {
-        clearTimeout(revealTimer);
+    function setupParagraphSentences(fullText) {
+        clearReadingTimers();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+        currentSentences = splitIntoSentences(fullText);
+        currentSentenceIdx = 0;
+
         const container = document.getElementById("story-container");
-        const words = fullText.split(/\s+/).filter(Boolean);
-        container.innerHTML = words
-            .map((w, i) => `<span class="word-span" id="w-${i}">${w}</span>`)
-            .join(" ");
+        container.innerHTML = currentSentences
+            .map((s, i) => `<span class="sentence-block upcoming" id="sent-${i}">${s}</span> `)
+            .join("");
 
-        let idx = 0;
-        const stepDelay = SPEED_MS[state.settings.readSpeed] || 390;
+        beginBreathPauseForSentence(0);
+    }
 
-        function revealNext() {
-            if (idx > 0) {
-                const prev = document.getElementById(`w-${idx - 1}`);
-                if (prev) prev.classList.remove("active-word");
+    function updateSentenceVisualClasses() {
+        currentSentences.forEach((_, idx) => {
+            const el = document.getElementById(`sent-${idx}`);
+            if (!el) return;
+            el.classList.remove("upcoming", "breathing-next", "reading-now", "done");
+            if (idx < currentSentenceIdx) {
+                el.classList.add("done");
+            } else if (idx === currentSentenceIdx) {
+                el.classList.add(isInBreathPause ? "breathing-next" : "reading-now");
+            } else {
+                el.classList.add("upcoming");
             }
-            if (idx < words.length) {
-                const curr = document.getElementById(`w-${idx}`);
-                if (curr) {
-                    curr.classList.add("revealed", "active-word");
-                }
-                idx++;
-                revealTimer = setTimeout(revealNext, stepDelay);
-            }
+        });
+    }
+
+    function beginBreathPauseForSentence(sIdx) {
+        clearReadingTimers();
+        if (sIdx >= currentSentences.length) {
+            document.getElementById("breath-phase-label").textContent = "أَحْسَنْتَ! أَكْمَلْتَ جَمِيعَ جُمَلِ الفِقْرَةِ بِهُدُوءٍ 👏";
+            document.getElementById("breath-sub-label").textContent = "تَقْدِرُ تَعِيدَ الفِقْرَةَ أَوْ تَنْتَقِلَ لِلُّعْبَةِ";
+            return;
         }
 
-        revealNext();
+        currentSentenceIdx = sIdx;
+        isInBreathPause = true;
+        updateSentenceVisualClasses();
+
+        const orb = document.getElementById("breath-orb");
+        const phaseLabel = document.getElementById("breath-phase-label");
+        const subLabel = document.getElementById("breath-sub-label");
+
+        phaseLabel.textContent = `🌬️ خُذْ نَفَسًا قَبْلَ الجُمْلَةِ (${sIdx + 1} مِنْ ${currentSentences.length})...`;
+        subLabel.textContent = "شَهِيقٌ هَادِئٌ (1.5 ثَانِيَة)";
+        orb.classList.remove("exhale");
+        orb.classList.add("inhale");
+        playTone(392, 0.25, "sine", 0.04);
+
+        breathPhaseTimer = setTimeout(() => {
+            if (!isInBreathPause) return;
+            subLabel.textContent = "زَفِيرٌ هَادِئٌ وَمُطْمَئِنٌّ...";
+            orb.classList.remove("inhale");
+            orb.classList.add("exhale");
+
+            sentenceAdvanceTimer = setTimeout(() => {
+                if (isInBreathPause) {
+                    startSentenceNow();
+                }
+            }, 1350);
+        }, 1500);
     }
 
-    function replayStoryReveal() {
+    function startSentenceNow() {
+        clearReadingTimers();
+        if (currentSentenceIdx >= currentSentences.length) return;
+
+        isInBreathPause = false;
+        updateSentenceVisualClasses();
+
+        const orb = document.getElementById("breath-orb");
+        const phaseLabel = document.getElementById("breath-phase-label");
+        const subLabel = document.getElementById("breath-sub-label");
+        const sentenceText = currentSentences[currentSentenceIdx];
+
+        orb.classList.remove("inhale", "exhale");
+        phaseLabel.textContent = `🗣️ اقْرَأِ الجُمْلَةَ (${currentSentenceIdx + 1}) بِرَوِيَّةٍ وَثِقَةٍ`;
+        subLabel.textContent = "لَا تَسْتَعْجِلْ، خُذْ وَقْتَكَ فِي النُّطْقِ";
+
+        speakText(sentenceText);
+
+        const baseDur = SPEED_DURATION_MS[state.settings.readSpeed] || 2800;
+        const wordBonus = Math.min(2600, sentenceText.split(/\s+/).length * 240);
+
+        sentenceAdvanceTimer = setTimeout(() => {
+            const nextIdx = currentSentenceIdx + 1;
+            if (nextIdx < currentSentences.length) {
+                beginBreathPauseForSentence(nextIdx);
+            } else {
+                currentSentenceIdx = currentSentences.length;
+                updateSentenceVisualClasses();
+                phaseLabel.textContent = "🌟 كَفُو يَا رَيُّون! أَنْهَيْتَ الفِقْرَةَ بِنَجَاحٍ";
+                subLabel.textContent = "اضْغَطْ (أَنْهَيْتُ القِرَاءَةَ) لِلِانْتِقَالِ إِلَى اللُّعْبَةِ";
+            }
+        }, baseDur + wordBonus);
+    }
+
+    function speakCurrentSentence() {
+        playClickSound();
+        const target = currentSentences[Math.min(currentSentenceIdx, currentSentences.length - 1)] || "";
+        speakText(target);
+    }
+
+    function replayParagraphFromStart() {
         playClickSound();
         const pIdx = Math.floor(activeStepIdx / 2);
         const story = DAYS_DATA[activeDay - 1].paragraphs[pIdx];
-        renderAnimatedStoryText(story.text);
-        speakText(story.text);
-    }
-
-    function speakCurrentStory() {
-        playClickSound();
-        const pIdx = Math.floor(activeStepIdx / 2);
-        const story = DAYS_DATA[activeDay - 1].paragraphs[pIdx];
-        speakText(story.text);
+        setupParagraphSentences(story.text);
     }
 
     function finishReadingStep() {
+        clearReadingTimers();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         playTone(660, 0.14, "triangle", 0.09);
         state.diamonds += 5;
         saveState();
