@@ -10,8 +10,9 @@
     <meta name="apple-mobile-web-app-title" content="رحلة ريّون">
     <meta name="theme-color" content="#090d1a">
 
-    <link id="app-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
-    <link id="app-favicon-link" rel="icon" type="image/png" href="">
+    <!-- أيقونة التطبيق من المستودع -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon.jpg.jpg">
+    <link rel="icon" type="image/jpeg" href="./icon.jpg.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
@@ -266,7 +267,7 @@
             height: 82px;
             border-radius: 20px;
             border: 3px solid #38bdf8;
-            background: #fff;
+            background: #ffffff;
             overflow: hidden;
             z-index: 3;
             box-shadow: 0 6px 15px rgba(0,0,0,0.45);
@@ -472,7 +473,6 @@
             box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
         }
 
-        /* حركة التنفس التفاعلية قبل كل جملة */
         .breath-sentence-box {
             display: none;
             align-items: center;
@@ -700,7 +700,7 @@
     <section class="hero-card">
         <div class="steve-avatar-wrapper" id="hero-avatar" onclick="cycleReaction()">
             <div class="rayoon-head">
-                <img id="rayoon-face-img" src="" alt="ريّون">
+                <img id="rayoon-face-img" src="./picture1.jpg.PNG" alt="ريّون">
             </div>
             <svg class="steve-body-svg" viewBox="0 0 120 90">
                 <rect x="6" y="4" width="22" height="54" rx="4" fill="#00a8a8" stroke="#0f172a" stroke-width="3"/>
@@ -791,153 +791,25 @@
 </div>
 
 <script>
-    function buildFaceDataUrl(expression) {
-        const c = document.createElement("canvas");
-        c.width = 240;
-        c.height = 240;
-        const ctx = c.getContext("2d");
-
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, 240);
-        bgGrad.addColorStop(0, "#1d4ed8");
-        bgGrad.addColorStop(1, "#0f172a");
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 240, 240);
-
-        ctx.fillStyle = "#22c55e";
-        ctx.fillRect(18, 28, 26, 26);
-        ctx.fillStyle = "#fbbf24";
-        ctx.beginPath();
-        ctx.arc(205, 42, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#f97316";
-        ctx.beginPath();
-        ctx.arc(202, 185, 11, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#0284c7";
-        ctx.beginPath();
-        ctx.roundRect(44, 165, 152, 80, 26);
-        ctx.fill();
-        ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(54, 178, 16, 16);
-        ctx.fillRect(70, 194, 16, 16);
-
-        ctx.fillStyle = "#e0a97d";
-        ctx.fillRect(102, 146, 36, 26);
-        ctx.beginPath();
-        ctx.ellipse(120, 115, 48, 55, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#6b4423";
-        const curls = [
-            [80, 72, 22], [104, 62, 24], [132, 62, 24], [158, 72, 22],
-            [72, 92, 18], [168, 92, 18], [118, 56, 22]
-        ];
-        curls.forEach(([cx, cy, r]) => {
-            ctx.beginPath();
-            ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        ctx.strokeStyle = "#451a03";
-        ctx.lineWidth = 3;
-
-        if (expression === "wink-tongue") {
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(102, 114, 10, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#3b1d0e";
-            ctx.beginPath();
-            ctx.arc(102, 114, 5.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(138, 114, 8, 0.15 * Math.PI, 0.85 * Math.PI);
-            ctx.stroke();
-
-            ctx.fillStyle = "#fb7185";
-            ctx.beginPath();
-            ctx.roundRect(109, 134, 22, 18, 9);
-            ctx.fill();
-        } else if (expression === "excited") {
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(102, 113, 12, 0, Math.PI * 2);
-            ctx.arc(138, 113, 12, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = "#3b1d0e";
-            ctx.beginPath();
-            ctx.arc(102, 113, 6.5, 0, Math.PI * 2);
-            ctx.arc(138, 113, 6.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = "#be123c";
-            ctx.beginPath();
-            ctx.arc(120, 136, 13, 0, Math.PI);
-            ctx.fill();
-        } else if (expression === "proud") {
-            ctx.fillStyle = "#3b1d0e";
-            ctx.beginPath();
-            ctx.arc(102, 114, 6, 0, Math.PI * 2);
-            ctx.arc(138, 114, 6, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(130, 97);
-            ctx.lineTo(148, 92);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.arc(120, 133, 12, 0.1 * Math.PI, 0.9 * Math.PI);
-            ctx.stroke();
-        } else {
-            ctx.fillStyle = "#3b1d0e";
-            ctx.beginPath();
-            ctx.arc(102, 114, 6, 0, Math.PI * 2);
-            ctx.arc(138, 114, 6, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = "#fda4af";
-            ctx.beginPath();
-            ctx.arc(120, 134, 14, 0, Math.PI);
-            ctx.fill();
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(110, 134, 20, 5);
-        }
-
-        return c.toDataURL("image/png");
-    }
-
-    function buildEmbeddedAppIcon() {
-        const iconUrl = buildFaceDataUrl("excited");
-        const touchLink = document.getElementById("app-icon-link");
-        const favLink = document.getElementById("app-favicon-link");
-        if (touchLink) touchLink.href = iconUrl;
-        if (favLink) favLink.href = iconUrl;
-    }
-
-    buildEmbeddedAppIcon();
-
     const AVATAR_FACES = [
         {
-            name: "مبسوط",
-            src: buildFaceDataUrl("happy"),
+            name: "الرياكشن الأول",
+            src: "./picture1.jpg.PNG",
             quote: "يَا سَلَام! أَنَا جَاهِزٌ لِلتَّحَدِّي اليَوْمِ بِكُلِّ هُدُوءٍ وَثِقَةٍ!"
         },
         {
-            name: "مطلّع لسانه بمرح",
-            src: buildFaceDataUrl("wink-tongue"),
+            name: "الرياكشن الثاني",
+            src: "./picture2.jpg.PNG",
             quote: "هَاهَا! هَلْ تَسْتَطِيعُ اللَّحَاقَ بِي فِي المَلْعَبِ؟"
         },
         {
-            name: "متحمس",
-            src: buildFaceDataUrl("excited"),
+            name: "الرياكشن الثالث",
+            src: "./picture3.jpg.PNG",
             quote: "وَاو! أَلْمَاسٌ وَأَهْدَافٌ وَمُغَامَرَاتٌ جَدِيدَةٌ تَنْتَظِرُنَا!"
         },
         {
-            name: "فخور",
-            src: buildFaceDataUrl("proud"),
+            name: "الرياكشن الرابع",
+            src: "./picture4.jpg.PNG",
             quote: "كُلُّ يَوْمٍ أَقْرَأُ بِرَوِيَّةٍ أَصِيرُ بَطَلًا أَقْوَى وَأَكْثَرَ ثَبَاتًا!"
         }
     ];
@@ -1121,7 +993,6 @@
     let activeStepIdx = 0;
     let modalCallback = null;
 
-    // حالة القراءة والتنفس لكل جملة
     let currentSentences = [];
     let currentSentenceIdx = 0;
     let breathPhaseTimer = null;
@@ -1146,7 +1017,7 @@
         const quoteEl = document.getElementById("hero-quote");
         const avatarEl = document.getElementById("hero-avatar");
 
-        imgEl.src = face.src;
+        imgEl.src = `${face.src}?v=9`;
         quoteEl.textContent = face.quote;
 
         if (dance) {
