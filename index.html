@@ -40,13 +40,13 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            background: radial-gradient(circle at 50% 0%, #172554 0%, #090d1a 75%);
+            background: radial-gradient(circle at 50% 0%, #1d2d6b 0%, #0b1224 45%, #070a14 100%);
             color: var(--text-main);
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
             padding-top: env(safe-area-inset-top);
-            padding-bottom: calc(90px + env(safe-area-inset-bottom));
+            padding-bottom: calc(96px + env(safe-area-inset-bottom));
         }
 
         .stars-bg {
@@ -55,11 +55,11 @@
             pointer-events: none;
             background-image:
                 radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 90px 140px, #38bdf8, rgba(0,0,0,0)),
+                radial-gradient(2.5px 2.5px at 90px 140px, #38bdf8, rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 210px 80px, #fbbf24, rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 320px 220px, #ffffff, rgba(0,0,0,0));
+                radial-gradient(2px 2px at 320px 220px, #c084fc, rgba(0,0,0,0));
             background-size: 400px 400px;
-            opacity: 0.35;
+            opacity: 0.4;
             z-index: 0;
         }
 
@@ -70,10 +70,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 20px;
+            padding: 13px 20px;
             background: rgba(9, 13, 26, 0.85);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--glass-border);
         }
 
@@ -81,9 +81,9 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 1.4rem;
+            font-size: 1.38rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #38bdf8, #fbbf24);
+            background: linear-gradient(90deg, #38bdf8, #fbbf24, #34d399);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             cursor: pointer;
@@ -93,19 +93,20 @@
             display: flex;
             gap: 10px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .stat-pill {
-            background: rgba(30, 41, 59, 0.92);
-            border: 1px solid var(--glass-border);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 6px 14px;
             border-radius: 999px;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
         }
 
         .side-dock-toggle {
@@ -116,14 +117,14 @@
             width: 58px;
             height: 58px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            border: 2px solid rgba(255,255,255,0.35);
+            background: linear-gradient(135deg, #3b82f6, #a855f7);
+            border: 2px solid rgba(255,255,255,0.38);
             color: white;
             font-size: 1.5rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 28px rgba(99, 102, 241, 0.55);
             cursor: pointer;
             transition: transform 0.2s;
         }
@@ -137,15 +138,15 @@
             left: 16px;
             bottom: 94px;
             z-index: 69;
-            width: 310px;
+            width: 315px;
             max-width: calc(100vw - 32px);
             background: rgba(15, 23, 42, 0.97);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.45);
             border-radius: 24px;
             padding: 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
             transform: translateY(20px) scale(0.95);
             opacity: 0;
             pointer-events: none;
@@ -227,15 +228,15 @@
         }
 
         .hero-card {
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
+            background: linear-gradient(145deg, rgba(23, 37, 74, 0.92), rgba(15, 23, 42, 0.92));
+            border: 1px solid rgba(56, 189, 248, 0.28);
             border-radius: 28px;
-            padding: 20px;
+            padding: 22px;
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
             margin-bottom: 24px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
             position: relative;
         }
 
@@ -248,8 +249,8 @@
 
         .steve-avatar-wrapper {
             position: relative;
-            width: 118px;
-            height: 158px;
+            width: 122px;
+            height: 162px;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
@@ -263,14 +264,14 @@
         }
 
         .rayoon-head {
-            width: 82px;
-            height: 82px;
-            border-radius: 20px;
+            width: 84px;
+            height: 84px;
+            border-radius: 22px;
             border: 3px solid #38bdf8;
             background: #ffffff;
             overflow: hidden;
             z-index: 3;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.45);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
         }
 
         .rayoon-head img {
@@ -281,43 +282,74 @@
         }
 
         .steve-body-svg {
-            width: 108px;
-            height: 78px;
+            width: 110px;
+            height: 80px;
             margin-top: -6px;
             z-index: 2;
         }
 
         @keyframes heroDance {
             0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-            25% { transform: translateY(-16px) rotate(-9deg) scale(1.04); }
+            25% { transform: translateY(-16px) rotate(-9deg) scale(1.05); }
             50% { transform: translateY(0) rotate(0deg) scale(1); }
-            75% { transform: translateY(-16px) rotate(9deg) scale(1.04); }
+            75% { transform: translateY(-16px) rotate(9deg) scale(1.05); }
         }
 
         .dancing {
-            animation: heroDance 0.55s infinite ease-in-out;
+            animation: heroDance 0.52s infinite ease-in-out;
         }
 
         .speech-bubble {
-            background: rgba(30, 41, 59, 0.95);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            border-radius: 20px;
-            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 22px;
+            padding: 16px 20px;
             flex: 1;
             width: 100%;
         }
 
         .speech-bubble h2 {
             margin: 0 0 6px 0;
-            font-size: 1.2rem;
+            font-size: 1.22rem;
             color: var(--accent-gold);
         }
 
         .speech-bubble p {
-            margin: 0;
+            margin: 0 0 12px 0;
             font-size: 1.05rem;
             line-height: 1.65;
             color: #e2e8f0;
+        }
+
+        .journey-progress-wrap {
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 8px 12px;
+        }
+
+        .journey-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #93c5fd;
+            margin-bottom: 6px;
+        }
+
+        .journey-progress-track {
+            height: 9px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+        }
+
+        .journey-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #10b981, #fbbf24);
+            transition: width 0.45s ease;
         }
 
         .stage-header {
@@ -330,6 +362,8 @@
             background: rgba(255, 255, 255, 0.06);
             border-right: 4px solid var(--accent-blue);
             font-weight: 800;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .days-grid {
@@ -358,18 +392,18 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 96px;
+            min-height: 98px;
         }
 
         .day-node.unlocked {
             border-color: #38bdf8;
-            background: linear-gradient(180deg, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.92));
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.94));
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
         }
 
         .day-node.completed {
             border-color: #10b981;
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.25), rgba(15, 23, 42, 0.92));
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.26), rgba(15, 23, 42, 0.94));
         }
 
         .day-node.locked {
@@ -403,7 +437,7 @@
             flex-direction: column;
             padding: 20px;
             padding-top: max(20px, env(safe-area-inset-top));
-            padding-bottom: calc(90px + env(safe-area-inset-bottom));
+            padding-bottom: calc(96px + env(safe-area-inset-bottom));
             overflow-y: auto;
         }
 
@@ -417,8 +451,34 @@
             align-items: center;
             max-width: 900px;
             width: 100%;
-            margin: 0 auto 18px auto;
+            margin: 0 auto 14px auto;
             gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .step-tracker-bar {
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto 14px auto;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .step-pip {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.25);
+            transition: all 0.25s;
+        }
+
+        .step-pip.done {
+            background: #10b981;
+        }
+
+        .step-pip.current {
+            background: #fbbf24;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
         }
 
         .btn-back {
@@ -439,10 +499,10 @@
             padding: 14px 28px;
             border-radius: 18px;
             font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
             transition: transform 0.15s;
         }
 
@@ -466,7 +526,7 @@
             max-width: 820px;
             width: 100%;
             margin: 0 auto;
-            background: rgba(19, 28, 49, 0.92);
+            background: rgba(19, 28, 49, 0.94);
             border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 26px;
             padding: 24px;
@@ -497,21 +557,21 @@
         }
 
         .breath-orb {
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #6ee7b7, #10b981);
-            box-shadow: 0 0 22px rgba(16, 185, 129, 0.6);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.65);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            transition: transform 1.6s ease-in-out, box-shadow 1.6s ease-in-out;
+            font-size: 1.45rem;
+            transition: transform 1.5s ease-in-out, box-shadow 1.5s ease-in-out;
         }
 
         .breath-orb.inhale {
             transform: scale(1.32);
-            box-shadow: 0 0 32px rgba(56, 189, 248, 0.8);
+            box-shadow: 0 0 34px rgba(56, 189, 248, 0.85);
         }
 
         .breath-orb.exhale {
@@ -520,10 +580,10 @@
         }
 
         .story-text {
-            font-size: 1.35rem;
-            line-height: 2.15;
+            font-size: 1.38rem;
+            line-height: 2.18;
             color: #f8fafc;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(15, 23, 42, 0.78);
             padding: 20px;
             border-radius: 18px;
             border: 1px solid rgba(255,255,255,0.08);
@@ -543,14 +603,14 @@
         }
 
         .sentence-block.breathing-next {
-            opacity: 0.7;
-            background: rgba(16, 185, 129, 0.16);
+            opacity: 0.75;
+            background: rgba(16, 185, 129, 0.18);
             border-bottom: 2px dashed #34d399;
         }
 
         .sentence-block.reading-now {
             opacity: 1;
-            background: rgba(56, 189, 248, 0.18);
+            background: rgba(56, 189, 248, 0.2);
             color: #fef08a;
         }
 
@@ -563,11 +623,26 @@
             max-width: 860px;
             width: 100%;
             margin: 0 auto;
-            background: rgba(19, 28, 49, 0.92);
+            background: rgba(19, 28, 49, 0.94);
             border: 1px solid var(--glass-border);
             border-radius: 26px;
             padding: 20px;
             text-align: center;
+        }
+
+        .game-hud-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .game-hud-badges {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         canvas.game-canvas {
@@ -576,7 +651,7 @@
             height: 360px;
             background: #0b1324;
             border-radius: 20px;
-            border: 2px solid rgba(56, 189, 248, 0.35);
+            border: 2px solid rgba(56, 189, 248, 0.38);
             display: block;
             margin: 14px auto;
             touch-action: none;
@@ -592,7 +667,7 @@
 
         .control-pad-btn {
             background: rgba(30, 41, 59, 0.95);
-            border: 2px solid rgba(56, 189, 248, 0.45);
+            border: 2px solid rgba(56, 189, 248, 0.48);
             color: white;
             font-family: 'Cairo', sans-serif;
             font-weight: 900;
@@ -612,8 +687,8 @@
             position: fixed;
             inset: 0;
             z-index: 80;
-            background: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -625,27 +700,58 @@
         }
 
         .modal-card {
-            background: #131c31;
+            background: linear-gradient(160deg, #172554, #131c31);
             border: 2px solid var(--accent-gold);
             border-radius: 28px;
             padding: 28px;
             max-width: 440px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            box-shadow: 0 25px 65px rgba(0,0,0,0.85);
+            position: relative;
+            z-index: 82;
         }
 
         .gift-box-icon {
-            font-size: 4.5rem;
+            font-size: 4.6rem;
             cursor: pointer;
             display: inline-block;
-            animation: heroDance 1.2s infinite;
+            animation: heroDance 1.15s infinite;
             margin: 12px 0;
+        }
+
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 81;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -16px;
+            width: 10px;
+            height: 16px;
+            border-radius: 3px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
         }
     </style>
 </head>
 <body>
 <div class="stars-bg"></div>
+<div class="confetti-layer" id="confetti-layer"></div>
 
 <header class="top-bar">
     <div class="brand-title" onclick="goHome()">
@@ -700,7 +806,7 @@
     <section class="hero-card">
         <div class="steve-avatar-wrapper" id="hero-avatar" onclick="cycleReaction()">
             <div class="rayoon-head">
-                <img id="rayoon-face-img" src="./picture1.jpg.PNG" alt="ريّون">
+                <img id="rayoon-face-img" src="./picture1.jpg.jpg" alt="ريّون">
             </div>
             <svg class="steve-body-svg" viewBox="0 0 120 90">
                 <rect x="6" y="4" width="22" height="54" rx="4" fill="#00a8a8" stroke="#0f172a" stroke-width="3"/>
@@ -717,6 +823,15 @@
         <div class="speech-bubble">
             <h2 id="hero-greeting">أهلاً يا بطل الملاعب! 🏆</h2>
             <p id="hero-quote">اضغط على وجهي لتغيير تعابيري، أو اختر يومك من الخريطة لنبدأ المغامرة!</p>
+            <div class="journey-progress-wrap">
+                <div class="journey-progress-meta">
+                    <span id="completion-label">إنجاز الرحلة: 0 من 30 يوم</span>
+                    <span id="completion-percent">0%</span>
+                </div>
+                <div class="journey-progress-track">
+                    <div class="journey-progress-fill" id="completion-bar"></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -730,6 +845,8 @@
         <div style="font-weight: 900; color: var(--accent-gold);" id="reading-day-badge">اليوم 1 • الفقرة 1 من 3</div>
         <button class="btn-secondary" onclick="speakCurrentSentence()">🔊 اسمع الجملة</button>
     </div>
+
+    <div class="step-tracker-bar" id="reading-step-tracker"></div>
 
     <div class="reading-box">
         <div class="breath-sentence-box active" id="breath-box">
@@ -765,10 +882,15 @@
         <button class="btn-primary" onclick="finishGameStep()">الانتقال للتدريب التالي ⏭️</button>
     </div>
 
+    <div class="step-tracker-bar" id="game-step-tracker"></div>
+
     <div class="game-stage-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div class="game-hud-row">
             <div id="game-instructions" style="font-weight: 800; color: #e2e8f0;">وقت مفتوح للعب — خذ راحتك واضغط الانتقال للتدريب التالي متى ما حبيت!</div>
-            <div class="stat-pill"><span>⭐ نقاط الجولة:</span> <span id="round-score">0</span></div>
+            <div class="game-hud-badges">
+                <div class="stat-pill"><span>⚡ كومبو:</span> <span id="combo-count">x1</span></div>
+                <div class="stat-pill"><span>⭐ نقاط الجولة:</span> <span id="round-score">0</span></div>
+            </div>
         </div>
 
         <canvas id="game-canvas" class="game-canvas" width="780" height="360"></canvas>
@@ -779,7 +901,7 @@
 <!-- نافذة صندوق الهدايا والاحتفال -->
 <div class="modal-backdrop" id="reward-modal">
     <div class="modal-card">
-        <div style="font-size: 1.4rem; font-weight: 900; color: var(--accent-gold);" id="modal-title">🎉 كفو يا ريّون!</div>
+        <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-gold);" id="modal-title">🎉 كفو يا ريّون!</div>
         <div id="gift-box-area" style="display: none;">
             <p style="color: #cbd5e1; margin-top: 8px;">اضغط على صندوق الهدية لفتح مكافأتك!</p>
             <div class="gift-box-icon" id="gift-box-btn" onclick="openGiftBox()">🎁</div>
@@ -793,23 +915,23 @@
 <script>
     const AVATAR_FACES = [
         {
-            name: "الرياكشن الأول",
-            src: "./picture1.jpg.PNG",
+            name: "المتحمس الجاهز",
+            src: "./picture1.jpg.jpg",
             quote: "يَا سَلَام! أَنَا جَاهِزٌ لِلتَّحَدِّي اليَوْمِ بِكُلِّ هُدُوءٍ وَثِقَةٍ!"
         },
         {
-            name: "الرياكشن الثاني",
-            src: "./picture2.jpg.PNG",
+            name: "المرح المشاكس",
+            src: "./picture2.jpg.jpg",
             quote: "هَاهَا! هَلْ تَسْتَطِيعُ اللَّحَاقَ بِي فِي المَلْعَبِ؟"
         },
         {
-            name: "الرياكشن الثالث",
-            src: "./picture3.jpg.PNG",
+            name: "المندهش بالكنوز",
+            src: "./picture3.jpg.jpg",
             quote: "وَاو! أَلْمَاسٌ وَأَهْدَافٌ وَمُغَامَرَاتٌ جَدِيدَةٌ تَنْتَظِرُنَا!"
         },
         {
-            name: "الرياكشن الرابع",
-            src: "./picture4.jpg.PNG",
+            name: "الفخور بالإنجاز",
+            src: "./picture4.jpg.jpg",
             quote: "كُلُّ يَوْمٍ أَقْرَأُ بِرَوِيَّةٍ أَصِيرُ بَطَلًا أَقْوَى وَأَكْثَرَ ثَبَاتًا!"
         }
     ];
@@ -898,6 +1020,26 @@
     function playWinFanfare() {
         const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((n, idx) => playTone(n, 0.22, "triangle", 0.11, idx * 0.11));
+    }
+
+    function triggerConfettiBurst(count = 36) {
+        const layer = document.getElementById("confetti-layer");
+        if (!layer) return;
+        const colors = ["#38bdf8", "#fbbf24", "#10b981", "#a855f7", "#f43f5e"];
+
+        for (let i = 0; i < count; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti-piece";
+            piece.style.left = `${Math.random() * 100}%`;
+            piece.style.backgroundColor = colors[i % colors.length];
+            piece.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+            piece.style.animationDelay = `${Math.random() * 0.35}s`;
+            layer.appendChild(piece);
+
+            setTimeout(() => {
+                piece.remove();
+            }, 3400);
+        }
     }
 
     function startBackgroundMusic() {
@@ -1015,10 +1157,12 @@
         const face = AVATAR_FACES[currentReactionIdx];
         const imgEl = document.getElementById("rayoon-face-img");
         const quoteEl = document.getElementById("hero-quote");
+        const greetingEl = document.getElementById("hero-greeting");
         const avatarEl = document.getElementById("hero-avatar");
 
-        imgEl.src = `${face.src}?v=9`;
+        imgEl.src = `${face.src}?v=12`;
         quoteEl.textContent = face.quote;
+        greetingEl.textContent = `أهلاً يا بطل الملاعب! • ${face.name}`;
 
         if (dance) {
             avatarEl.classList.add("dancing");
@@ -1036,6 +1180,29 @@
         document.getElementById("diamonds-count").textContent = state.diamonds;
         const currentDisplayDay = Math.min(30, state.unlockedDay);
         document.getElementById("streak-count").textContent = `يوم ${currentDisplayDay} / 30`;
+
+        const doneCount = state.completedDays.length;
+        const pct = Math.round((doneCount / 30) * 100);
+        const labelEl = document.getElementById("completion-label");
+        const pctEl = document.getElementById("completion-percent");
+        const barEl = document.getElementById("completion-bar");
+
+        if (labelEl) labelEl.textContent = `إنجاز الرحلة: ${doneCount} من 30 يوم`;
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function renderStepTracker(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        for (let i = 0; i < 6; i++) {
+            const pip = document.createElement("div");
+            pip.className = "step-pip";
+            if (i < activeStepIdx) pip.classList.add("done");
+            else if (i === activeStepIdx) pip.classList.add("current");
+            container.appendChild(pip);
+        }
     }
 
     function renderRoadmap() {
@@ -1115,6 +1282,7 @@
     function startDayJourney(dayNum) {
         activeDay = dayNum;
         activeStepIdx = 0;
+        applyReaction(0, false);
         document.getElementById("home-screen").style.display = "none";
         runCurrentStep();
     }
@@ -1125,9 +1293,11 @@
 
         if (activeStepIdx % 2 === 0) {
             const pIdx = Math.floor(activeStepIdx / 2);
+            renderStepTracker("reading-step-tracker");
             openReadingScreen(activeDay, pIdx);
         } else {
             const gIdx = Math.floor(activeStepIdx / 2);
+            renderStepTracker("game-step-tracker");
             openGameScreen(activeDay, gIdx);
         }
     }
@@ -1269,6 +1439,7 @@
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         playTone(660, 0.14, "triangle", 0.09);
         state.diamonds += 5;
+        applyReaction(2, false);
         saveState();
         updateTopStats();
         activeStepIdx++;
@@ -1278,6 +1449,7 @@
     let gameAnimId = null;
     let currentGameType = 0;
     let roundScore = 0;
+    let comboStreak = 1;
 
     let rlCar = { x: 140, y: 180, vx: 0, vy: 0, angle: 0 };
     let rlBall = { x: 460, y: 180, vx: 0, vy: 0, r: 18 };
@@ -1288,6 +1460,11 @@
     let rbPlayer = { x: 90, y: 240, vy: 0, onGround: true };
     let rbObstacles = [];
     let rbStars = [];
+
+    function updateGameHud() {
+        document.getElementById("round-score").textContent = roundScore;
+        document.getElementById("combo-count").textContent = `x${comboStreak}`;
+    }
 
     function stopGameLoop() {
         if (gameAnimId) {
@@ -1302,7 +1479,8 @@
 
         currentGameType = gIdx;
         roundScore = 0;
-        document.getElementById("round-score").textContent = roundScore;
+        comboStreak = 1;
+        updateGameHud();
 
         const canvas = document.getElementById("game-canvas");
         const ctx = canvas.getContext("2d");
@@ -1394,11 +1572,14 @@
         if (rlBall.x < 28) rlBall.vx *= -0.8;
 
         if (rlBall.x > canvas.width - 54 && rlBall.y > 115 && rlBall.y < 245) {
-            roundScore += 10;
+            roundScore += 10 * comboStreak;
+            comboStreak = Math.min(5, comboStreak + 1);
             state.diamonds += 2;
-            document.getElementById("round-score").textContent = roundScore;
+            applyReaction(1, false);
+            updateGameHud();
             updateTopStats();
             playWinFanfare();
+            triggerConfettiBurst(18);
             rlBall.x = canvas.width / 2;
             rlBall.y = canvas.height / 2;
             rlBall.vx = 0;
@@ -1455,9 +1636,11 @@
         for (let i = 0; i < mcBlocks.length; i++) {
             const b = mcBlocks[i];
             if (tx >= b.x && tx <= b.x + b.size && ty >= b.y && ty <= b.y + b.size) {
-                roundScore += b.pts;
+                roundScore += b.pts * comboStreak;
+                comboStreak = Math.min(5, comboStreak + 1);
                 state.diamonds += 1;
-                document.getElementById("round-score").textContent = roundScore;
+                applyReaction(2, false);
+                updateGameHud();
                 updateTopStats();
                 playTone(740, 0.09, "square", 0.06);
                 b.x = 50 + Math.random() * (canvas.width - 150);
@@ -1487,17 +1670,19 @@
         gameAnimId = requestAnimationFrame(() => loopMinecraft(ctx, canvas));
     }
 
+    function triggerObbyJump() {
+        if (rbPlayer.onGround) {
+            rbPlayer.vy = -12.5;
+            rbPlayer.onGround = false;
+            playTone(520, 0.1, "sine", 0.08);
+        }
+    }
+
     function setupObbyControls(container) {
         const jumpBtn = document.createElement("button");
         jumpBtn.className = "control-pad-btn";
         jumpBtn.textContent = "🦘 اقفز للأعلى!";
-        jumpBtn.onclick = () => {
-            if (rbPlayer.onGround) {
-                rbPlayer.vy = -12.5;
-                rbPlayer.onGround = false;
-                playTone(520, 0.1, "sine", 0.08);
-            }
-        };
+        jumpBtn.onclick = triggerObbyJump;
         container.appendChild(jumpBtn);
     }
 
@@ -1521,8 +1706,8 @@
             obs.x -= 4.2;
             if (obs.x < -40) {
                 obs.x = canvas.width + 80 + Math.random() * 140;
-                roundScore += 5;
-                document.getElementById("round-score").textContent = roundScore;
+                roundScore += 5 * comboStreak;
+                updateGameHud();
             }
             ctx.fillStyle = "#ef4444";
             ctx.fillRect(obs.x, obs.y, obs.w, obs.h);
@@ -1540,9 +1725,11 @@
                 ctx.fillText("⭐", st.x, st.y);
                 if (Math.hypot(rbPlayer.x - st.x, rbPlayer.y - st.y) < 38) {
                     st.collected = true;
-                    roundScore += 10;
+                    roundScore += 10 * comboStreak;
+                    comboStreak = Math.min(5, comboStreak + 1);
                     state.diamonds += 2;
-                    document.getElementById("round-score").textContent = roundScore;
+                    applyReaction(1, false);
+                    updateGameHud();
                     updateTopStats();
                     playTone(880, 0.12, "triangle", 0.08);
                 }
@@ -1573,7 +1760,8 @@
             saveState();
             updateTopStats();
             playWinFanfare();
-            applyReaction(0, true);
+            triggerConfettiBurst(42);
+            applyReaction(3, true);
 
             const gift = DAYS_DATA[activeDay - 1].gift;
             if (gift) {
@@ -1604,6 +1792,8 @@
             giftArea.style.display = "block";
             document.getElementById("gift-box-btn").onclick = () => {
                 playWinFanfare();
+                triggerConfettiBurst(48);
+                applyReaction(3, true);
                 revealEl.textContent = prizeText;
                 if (!state.claimedGifts.includes(activeDay)) {
                     state.claimedGifts.push(activeDay);
@@ -1679,6 +1869,30 @@
             if (chip) chip.classList.toggle("active", state.settings.readSpeed === k);
         });
     }
+
+    document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("game-screen").classList.contains("active")) return;
+        if (currentGameType === 0) {
+            if (e.key === "ArrowUp" || e.key === "w") rlKeys.up = true;
+            if (e.key === "ArrowDown" || e.key === "s") rlKeys.down = true;
+            if (e.key === "ArrowLeft" || e.key === "a") rlKeys.left = true;
+            if (e.key === "ArrowRight" || e.key === "d") rlKeys.right = true;
+            if (e.key === "Shift" || e.key === " ") rlKeys.boost = true;
+        } else if (currentGameType === 2) {
+            if (e.key === " " || e.key === "ArrowUp" || e.key === "w") {
+                e.preventDefault();
+                triggerObbyJump();
+            }
+        }
+    });
+
+    document.addEventListener("keyup", (e) => {
+        if (e.key === "ArrowUp" || e.key === "w") rlKeys.up = false;
+        if (e.key === "ArrowDown" || e.key === "s") rlKeys.down = false;
+        if (e.key === "ArrowLeft" || e.key === "a") rlKeys.left = false;
+        if (e.key === "ArrowRight" || e.key === "d") rlKeys.right = false;
+        if (e.key === "Shift" || e.key === " ") rlKeys.boost = false;
+    });
 
     loadState();
     syncSettingsUI();
